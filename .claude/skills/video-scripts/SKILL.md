@@ -58,6 +58,15 @@ The hook, and then every line after it, answers these:
 **Simplicity is the multiplier.** It's easy to answer all three and hard to answer them simply. Cut the hook until
 nothing else can go.
 
+**The picture tells the story too** (seen in the its.normss reel itself):
+- each idea gets **one visual metaphor** that acts it out (a magnifying glass for "is this for me", a bullet for
+  "emotional firepower");
+- the angle or place changes on the beat;
+- key words are blown up on screen;
+- he stays sincere about the point and lets personality live in the asides.
+
+For Jatin, look for the metaphor in **his own world first**: the site, his camera, Resolve, his photos.
+
 **Momentum:** every line ends on a **mini hook**: an open question, a "but", a half-reveal that makes the next line
 necessary. Keep re-answering "is this for me / is this worth it" as you go. A line that closes everything off is
 where people swipe.

@@ -78,3 +78,37 @@ His note: "I think this video explains storytelling a lot better than what we ar
   - *Why should I care?* Stakes, proof or a payoff: big, but believable.
 - **Simplicity** is the hard part, and what multiplies reach.
 - **Every sentence ends on a mini hook** to keep momentum. Keep reinforcing the three questions line by line.
+
+### Watched (2026-11-28, his ask: "use this skill to watch the video")
+I downloaded it and watched it frame by frame: 74s, read from the burned-in captions. There's no audio transcript.
+
+**How the story runs:**
+- **Opens on a confession with a number:** "I wasted 97 … blindly copying viral hooks". Then the promise: the 3
+  psychological questions every banger hook needs to answer.
+- **Three numbered acts:** "What am I missing?", "Is this for me?", "Why should I care?". Each one is opened by its
+  own mini hook ("But here's the…", "the toughest question").
+- **Then one rule:** simple. Answer the questions, repeat them, escalate "over and over" through the entire video.
+- **Ends on a "comment Story" CTA.** We don't copy this.
+
+**How the picture works:**
+- **Every line is acted out with a literal prop:**
+  - a magnifying glass for "is this for me";
+  - torn paper notes for stakes, proof and promise;
+  - a bullet for "emotional firepower";
+  - a SPICE jar for "spice";
+  - phones as #1/#2/#3 cards.
+- **A new angle or place almost every second.**
+- **Word-by-word captions,** with the key word blown up in red or neon serif.
+
+**Personality:**
+- silly asides ("flying fadoodle");
+- a bleeped joke;
+- a "neva neva neva" bit;
+- his own faith line.
+
+He stays sincere about the lesson and plays around everything else.
+
+**Takeaway for Jatin:**
+- the **picture tells the story as much as the words**;
+- each idea gets **one visual metaphor**;
+- **personality lives in the asides**.
