@@ -137,3 +137,22 @@ ADHD-friendly means:
 
 Answer him short and direct, in edit terms. Pick a direction and defend it; if there's a genuinely different angle
 worth seeing, show it as one alternative, not five. Commit the file by name (never `git add -A`).
+
+## 6. After the script: a shot list, before anything is built
+
+His note (2026-11-28): "before you make anything i want you to make a shot list because end of the day for you to work
+on the actual video u need recording for timing the shots."
+
+Once the lines and the visual direction are agreed, write `shotlist.md` next to the reel. Same ADHD layout. It has
+two parts:
+
+1. **What he records:**
+   - A-roll: full takes, pickups of the word-for-word lines, two sizes, room tone, clap;
+   - inserts;
+   - the screen recordings only he can make;
+   - things to gather.
+
+   Say what I can capture myself, like site footage and build-log stills.
+2. **The shots:** numbered, with ground (⚪ white / ⚫ black by mood), an estimated length, the line, and what you see.
+
+His voice sets the timing. **Don't animate until his takes are in.**
