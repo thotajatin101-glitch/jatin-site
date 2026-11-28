@@ -1,127 +1,154 @@
 # Building my site — reel
 
-**~40 seconds · Instagram · round 8**
+**~35 seconds · Instagram · round 9**
 
 ---
 
 # 🎬 THE LINES
 
-Only line 1 is said word for word.
-Everything else is a guide. Say it your way.
+Lines 1 and 6 are word for word.
+The rest are guides. Say them your way.
 
 ---
 
 ### 1 · HOOK — word for word
 
-> **i made my website from scratch.**
-> **obviously i used claude.**
-> **but what it actually needed from me was direction.**
+> **the contact page on my website is a flip phone.**
+> **it took twenty-seven rounds.**
+> **and i didn't write one line of code.**
 
 ---
 
 ### 2
 
-> i'd just tell it, "too slow." "hits too soft." "hold that longer."
+> claude wrote all of it. obviously.
+> which sounds like the easy part's done, right?
+> but that's actually the problem.
 
 ---
 
 ### 3
 
-> and everyone tells you there are steps.
-> "oh, you need to figure out your brand identity. find out what colours you like."
+> because it'll make literally anything you ask for.
+> so if you don't know what you want…
+> you get what everyone gets. a template.
 
 ---
 
 ### 4
 
-> there isn't a certain step. it's literally a fra— there is no framework.
+> so every round was just me, going "no."
+> "it's bland and flat."
+> "it's bulging out like a sore thumb."
 
 ---
 
 ### 5
 
-> it's just stuff you like.
-> the games you like, the shows, what you like doing, artwork. anything.
+> and i only knew what was wrong
+> because of all the stuff i'd been consuming.
+> games, shows, artwork. stuff that has nothing to do with websites.
 
 ---
 
-### 6 · the take, soft
+### 6 · the turn — word for word
 
-> consume stuff that's not related, but is related.
-> that is your identity.
-> right now it's turned into a template.
+> **that's the only part claude couldn't do.**
+> **knowing what i like.**
 
 ---
 
 ### Caption
 
-> claude wrote the code. i just kept saying "too slow."
+> claude wrote the code. i wrote "no" twenty-seven times.
 
 ---
 ---
 
 # 💭 THE THOUGHTS
 
-Everything else lives here. Skip it while recording.
+---
+
+### The story
+
+- **One idea:** AI can build anything, so the only part that's **yours is the direction**.
+- **The tension:** the tool can do everything, and that's exactly why everything comes out the same.
+- **The scene:** the flip phone, **27 rounds of your notes**. That's real (`website/docs/concepts/2026-11-07-contact-phone/`), and it has stills of every round.
+- **The turn:** the thing Claude couldn't do was **know what you like**.
+- **The shape:** a **reveal**. A strange fact (a flip phone, 27 rounds, no code), a "wait, how?", then the answer.
+- **Why 35s:** one idea, one scene. Anything longer is the second idea creeping in.
+
+**The three questions:**
+- **What am I missing?** How do you make a flip phone with no code, and why did it take 27 rounds? Answered at line 6.
+- **Is this for me?** Anyone making things with AI, or stuck on their "style". Line 2 says "claude" out loud.
+- **Why should I care?** If AI makes everything, your stuff looks like everyone's, unless you know what you like.
+
+**What I changed from your voice note** (pull it back if it's too far):
+- It opens on **a thing you made**, not on the lesson.
+- **"no framework" moved out.** It's a second idea, and it's parked below.
+
+---
+
+### Parked for other videos
+
+- **"There is no framework"** / identity has turned into a template: its own **rant that cracks honest**.
+- **The lag and the Safari dots:** a funny "it worked on my laptop" story (`reel-r6.md`).
+- **What you cut** (vignette, scanlines, "like a problem with a TV"): a **before/after** reel.
 
 ---
 
 ### How to shoot it
 
-- **Talk to a friend**, not the lens. Imagine they just asked: *"wait, you made that with claude?"*
-- **2–3 loose takes**, a minute or more each.
-- **Don't learn the lines.** The edit finds the 40 seconds.
-- **Keep your voice messy.** Think out loud and correct yourself; that's the point.
+- **Sit with the phone on screen** behind you, or a laptop showing it.
+- **Lines 1 and 6 word for word.** Talk the rest like a friend just asked "wait, how?"
+- **2–3 loose takes.** Keep your messy bits.
 
 ---
 
 ### Line by line
 
 **1 · Hook**
-- 📺 Your face, then a hard cut to the intro snapping the chains.
-- 🔤 Text on screen: *what it needed from me was direction*
-- 🔊 The chain snap on frame 1, then quiet room tone.
-- 💡 It leads with the admission, then flips it.
+- 📺 Open ON the flip phone ringing, on your site. Cut to you on "twenty-seven rounds".
+- 🔤 **27 ROUNDS. 0 LINES OF CODE.**
+- 🔊 The phone's ring as frame 1.
+- 💡 A confession with a number, like the 97 in your reference.
 
-**2 · The notes**
-- 📺 Your real notes scrolling, cut against the intro scrubbed frame by frame.
-- 🔊 Nothing. Let it breathe.
+**2 · Claude**
+- 📺 A Claude chat scrolling, code flying past.
+- 💡 "That's actually the problem" is the mini hook. They need to know why.
 
-**3 · The steps**
-- 📺 Template sites and colour-picker sheets, all the same, flicking past.
-- 🔊 **Joke cue:** a polite, corporate hold-music sting, in the gap *after* the line.
+**3 · The template**
+- 📺 **Visual metaphor:** a grid of identical, generic sites, all the same grey. Hold on it.
+- 🔤 **a template.**
+- 🔊 A flat little "ding", in the gap after.
 
-**4 · The correction**
-- 📺 Hard cut to your face, close. Hold one beat.
-- 🔊 **Dead silence.** The silence is the punchline.
-- 💡 If "fra—" sounds scripted, drop it and just say "there is no framework."
+**4 · The rounds**
+- 📺 **The 27 phones flicking past**, one round per frame, from bland to finished. This is the money shot.
+- 🔤 Your notes typed on screen as you say them.
+- 💡 These are your real notes from the build log.
 
-**5 · Stuff you like**
-- 📺 Each thing you like next to the piece of the site it became. Show them, don't name them.
+**5 · Where the "no" came from**
+- 📺 The things you like next to the piece they became. Show them, don't name them.
 - 🔊 Music comes in warmer.
 
-**6 · The take**
-- 📺 You, close and still.
-- 🔊 Dry. Music drops out under the last line.
-- 💡 Say the template line once, quietly, then stop. No "you should".
-
-**End**
-- 📺 The site's menu, landing on the same frame as the start, so it loops.
-- 🔊 The music resolves on the loop.
+**6 · The turn**
+- 📺 You, close and still. Then **the finished phone opening**.
+- 🔊 Silence under "knowing what i like", then the phone's snap.
+- 💡 No lesson after it. End there. They'll get it.
 
 ---
 
 ### ✅ Your calls
 
-- [ ] **Line 5: pick 3–4 pairs to show** (thing you like → the piece of the site it became).
-  My guesses: the game menu → the menu, your logo animation → the intro, the comic print → the halftone.
-  Add **one that's unrelated**, like a show or a hobby. That proves your point best.
-- [ ] **The sting in line 3.** Pick one you'd actually laugh at, or skip it.
+- [ ] **Line 3:** "you get what everyone gets, a template". Is that what you saw, or just what you believe? Both work; say it the true way.
+- [ ] **Line 5:** pick the 2–3 things to show (thing you like → piece of the site). Add **one unrelated** to websites.
+- [ ] **Hook number:** keep "twenty-seven". It's real, and that's the whole point.
 
 ---
 
 ### History
 
-- **Rounds 3–6:** shorter, Insta only, natural tone, no fake hook, conversation not script, no reference names. Tone from elliotisacoolguy, digital_spaghetti, maybe.quoteme.
-- **Round 7:** about **direction**, in your own words from your voice note. Claude is named. The bug jokes moved to `reel-r6.md`.
-- **Round 8:** your note: *"i want the page to be simple first i just want the lines and next all the thoughts and please make it adhd friendly."*
+- **Rounds 3–6:** shorter, Insta only, natural, no fake hook, a conversation, no reference names.
+- **Round 7:** about **direction**, in your own words from your voice note.
+- **Round 8:** lines first, thoughts after, ADHD-friendly.
+- **Round 9:** your note: *"we are just making scripts out of whatever I say. I want you to think more freely and adaptively."* Rebuilt as a **reveal around the flip phone's 27 rounds**, with the three questions from its.normss.
