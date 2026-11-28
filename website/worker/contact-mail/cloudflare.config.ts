@@ -12,6 +12,10 @@ export default defineConfig({
     env: {
       EMAIL: bindings.sendEmail({ destinationAddress: "thotajatin.work@gmail.com" }),
       FROM: bindings.text("contact@mail.thotahub.in"),
+      /* 2026-11-28, security pass: nothing capped how often anyone could post, and a script can fake the Origin.
+         Two limits: per visitor, and for the whole form, so even many addresses can't flood his inbox */
+      PER_IP: bindings.rateLimit({ namespace: "1101", simple: { limit: 2, period: 60 } }),
+      ALL: bindings.rateLimit({ namespace: "1102", simple: { limit: 6, period: 60 } }),
     },
   },
 });

@@ -1,7 +1,8 @@
 /* JATIN contact mail. The CONTACT phone on justjatin.thotahub.in POSTs one message as JSON:
    { idea, line, name, reply, hp }. Validates it, then emails it to Jatin through the locked send binding.
    hp is a honeypot field that people never see; anything in it is a bot and is dropped silently. */
-interface Env { EMAIL: { send(m: unknown): Promise<{ messageId: string }> }; FROM: string }
+interface Limiter { limit(o: { key: string }): Promise<{ success: boolean }> }
+interface Env { EMAIL: { send(m: unknown): Promise<{ messageId: string }> }; FROM: string; PER_IP: Limiter; ALL: Limiter }
 
 const ORIGINS = ["https://justjatin.thotahub.in", "http://localhost:5179", "http://localhost:8080"];
 const IDEAS = ["edit my footage", "shoot something", "creative direction", "something else"];
@@ -43,6 +44,13 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: h });
     if (req.method !== "POST") return new Response("POST only", { status: 405, headers: h });
     if (!o || !ORIGINS.includes(o)) return new Response("forbidden", { status: 403, headers: h });
+    /* a message is a few hundred bytes; never read a big body */
+    if (Number(req.headers.get("content-length") || 0) > 8192) return new Response("too big", { status: 413, headers: h });
+    /* 2026-11-28: the rate limits. A refused send drops the phone onto its MAIL step (his address as a link), so a
+       real visitor who trips this still reaches him */
+    const ip = req.headers.get("CF-Connecting-IP") || "none";
+    if (!(await env.PER_IP.limit({ key: ip })).success || !(await env.ALL.limit({ key: "all" })).success)
+      return Response.json({ ok: false, error: "slow down" }, { status: 429, headers: h });
     let b: Record<string, unknown>;
     try { b = await req.json(); } catch { return Response.json({ ok: false, error: "bad json" }, { status: 400, headers: h }); }
     if (clean(b.hp, 200)) return Response.json({ ok: true }, { headers: h });
