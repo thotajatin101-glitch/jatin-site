@@ -20,6 +20,17 @@ maybe.quoteme (a sincere personal take with sound cues as punchlines).
 - **Talk like a friend:** contractions, uneven sentence lengths, one idea per sentence, one admission of doubt.
 - **Words:** taste, style, identity. Not "branding" (to him it "takes the meaning out of stuff"). "Brand" is only for a
   description or tags.
+- **How he actually talks** (his own sample, 2026-11-28: "this is my tone or way of speaking"; full text in
+  `personal-brand/videos/2026-11-12-identity/reel.md`, round 7). Write guide lines in this voice, not a tidied one:
+  - he thinks out loud and corrects himself mid-line: "there isn't a certain step there. it's literally a
+    framework. there is no framework.";
+  - he mimics the cliché he's arguing with, in its own voice: *"oh, there's a brand identity you need to figure out"*;
+  - he lists ordinary specifics (what games you like, what tv shows, what you like doing, artwork, anything);
+  - fillers he really uses: "obviously", "literally", "in this day and age", "that's the biggest problem";
+  - he repeats an idea to land it rather than polishing it once ("consume more stuff … that is your identity").
+  Keep his run-ons and repeats in the guide lines; the edit trims. Don't swap his words for neater ones.
+- **He names Claude openly** ("obviously i use claude for it"). Say it plainly; it's not a tool video, because the
+  point is the direction he gave it.
 - **Don't name his references** on camera (games, shows) unless he asks. Describe the feeling, or show it.
 - **Never write his experiences for him.** Use only facts from the repo's logs or his messages. Anything only he
   knows goes in a **[YOU: …]** marker.
