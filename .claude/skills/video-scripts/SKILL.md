@@ -60,13 +60,21 @@ Banned phrasing: three-part escalations, more than one "not X but Y", one-word p
 slogans as the lesson, a recap at the end.
 
 ## What to deliver
-Put it in `personal-brand/videos/YYYY-MM-DD-name/reel.md` (or `script.md` for long form), in this shape:
-1. **His notes, in his words, per round**, plus a line on what changed and why.
-2. **Tone line + how to shoot it:** say the hook word for word; talk the rest as if a friend asked; do 2–3 loose
-   takes, and the edit finds the length.
-3. **A table: Time | You (talking points) | On screen | Sound.**
-4. **Caption.**
-5. **Your calls:** each [YOU] fact to confirm, with my pick where there's a choice.
+Put it in `personal-brand/videos/YYYY-MM-DD-name/reel.md` (or `script.md` for long form). **Lines first, thoughts
+after, ADHD-friendly** (his note, 2026-11-28: "i want the page to be simple first i just want the lines and next all
+the thoughts and please make it adhd friendly"). The layout is `2026-11-12-identity/reel.md`:
+1. **🎬 THE LINES:** only what he says, numbered, one short block per line with a rule between. The hook is marked
+   "word for word". Then the caption. No notes, tables or directions in this part.
+2. **💭 THE THOUGHTS:** how to shoot it (4 bullets); then line by line, short bullets tagged 📺 on screen, 🔤 text,
+   🔊 sound, 💡 why/tip; then **✅ Your calls** as checkboxes; then a short **History** of rounds with his notes in his
+   words, at the very bottom.
+
+ADHD-friendly means:
+- short lines;
+- one idea per bullet;
+- bold on the key word;
+- white space and rules between blocks;
+- no tables and no long paragraphs.
 
 Length: Insta reels are 30–45s of finished edit. Talk longer on the day.
 
