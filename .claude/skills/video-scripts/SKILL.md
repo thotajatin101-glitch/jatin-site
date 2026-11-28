@@ -90,7 +90,8 @@ where people swipe.
 - **He names Claude openly.** Don't name his references (games, shows) unless he asks; show them instead.
 - **Never:**
   - "stop scrolling", "nobody talks about", "here's the part nobody tells you";
-  - one-word punch lists or slogans as the lesson;
+  - one-word punch lists or slogans as the lesson. **But a closing line in his own voice is his call** (his ending,
+    2026-11-28: *"and THAT'S how you build an identity"*). Keep it quick and thrown away, never slow and preachy;
   - "you should";
   - comment bait or "follow for part 2".
 

@@ -6,7 +6,7 @@
 
 # 🎬 THE LINES
 
-Lines 1 and 6 are word for word.
+Lines 1, 6 and 7 are word for word.
 The rest are guides. Say them your way.
 
 ---
@@ -58,6 +58,12 @@ The rest are guides. Say them your way.
 
 ---
 
+### 7 · the close — word for word
+
+> **and THAT'S how you build an identity.**
+
+---
+
 ### Caption
 
 > claude wrote the code. i wrote "no" twenty-seven times.
@@ -75,6 +81,7 @@ The rest are guides. Say them your way.
 - **The tension:** the tool can do everything, and that's exactly why everything comes out the same.
 - **The scene:** the flip phone, **27 rounds of your notes**. That's real (`website/docs/concepts/2026-11-07-contact-phone/`), and it has stills of every round.
 - **The turn:** the thing Claude couldn't do was **know what you like**.
+- **The close (your line):** *"and THAT'S how you build an identity"* names what the whole reel was secretly about.
 - **The shape:** a **reveal**. A strange fact (a flip phone, 27 rounds, no code), a "wait, how?", then the answer.
 - **Why 35s:** one idea, one scene. Anything longer is the second idea creeping in.
 
@@ -133,8 +140,12 @@ The rest are guides. Say them your way.
 
 **6 · The turn**
 - 📺 You, close and still. Then **the finished phone opening**.
-- 🔊 Silence under "knowing what i like", then the phone's snap.
-- 💡 No lesson after it. End there. They'll get it.
+- 🔊 Silence under "knowing what i like".
+
+**7 · The close**
+- 📺 Hard cut to you, a little closer. **Lean on "THAT'S"**, then throw the rest away, almost a shrug.
+- 🔊 The phone **snaps open** right after "identity". Done. Cut to black.
+- 💡 It closes the loop from "how?" to "that's how". Said casual, it's you landing it. Said slow and serious, it turns into a lesson, so **keep it quick**.
 
 ---
 
@@ -152,3 +163,4 @@ The rest are guides. Say them your way.
 - **Round 7:** about **direction**, in your own words from your voice note.
 - **Round 8:** lines first, thoughts after, ADHD-friendly.
 - **Round 9:** your note: *"we are just making scripts out of whatever I say. I want you to think more freely and adaptively."* Rebuilt as a **reveal around the flip phone's 27 rounds**, with the three questions from its.normss.
+- **Round 9b:** your note: *"we can also end it with 'and THAT'S how you build a identity.'"* Added as line 7.
