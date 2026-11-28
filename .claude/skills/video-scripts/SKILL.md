@@ -5,78 +5,125 @@ description: Write hooks and scripts for Jatin's justjatin videos and Instagram 
 
 # Hooks and scripts for his videos
 
-He is on camera, talking. These rules came from his notes across rounds 1–6 of the identity reel and from two
-research agents that cross-checked each other (2026-11-21). The research and sources are in
-`personal-brand/videos/HOOKS-AND-SCRIPTS.md` and `personal-brand/videos/research/`. Follow this file. If he corrects
-something, update this file in the same turn.
+**This is a way of thinking, not a template.** His note (2026-11-28): "right now, we are just making scripts out of
+whatever I say. I want you to think more freely and adaptively rather than just fixing and sticking to a template …
+the script skill that we have right now is using it as a template rather than being more adaptive to whatever I'm
+doing."
 
-## The tone
-**Sincere, said straight. The edit makes the joke.** He never acts funny; the cut and the sound do it. His tone
-references: elliotisacoolguy (deadpan, lowercase first-person titles that admit a limit), digital_spaghetti, and
-maybe.quoteme (a sincere personal take with sound cues as punchlines).
+So:
+- What he tells you is **raw material, not the script**.
+- Your job is to **find the story in it** and build the piece that story needs.
+- Every video can have a different shape. Past reels are examples, never the mould.
 
-- **Conversational, never trying too hard** (his words: "more of conversation than a script", "natural tone rather
-  then trying to hard").
-- **Talk like a friend:** contractions, uneven sentence lengths, one idea per sentence, one admission of doubt.
-- **Words:** taste, style, identity. Not "branding" (to him it "takes the meaning out of stuff"). "Brand" is only for a
-  description or tags.
-- **How he actually talks** (his own sample, 2026-11-28: "this is my tone or way of speaking"; full text in
-  `personal-brand/videos/2026-11-12-identity/reel.md`, round 7). Write guide lines in this voice, not a tidied one:
-  - he thinks out loud and corrects himself mid-line: "there isn't a certain step there. it's literally a
-    framework. there is no framework.";
-  - he mimics the cliché he's arguing with, in its own voice: *"oh, there's a brand identity you need to figure out"*;
-  - he lists ordinary specifics (what games you like, what tv shows, what you like doing, artwork, anything);
-  - fillers he really uses: "obviously", "literally", "in this day and age", "that's the biggest problem";
-  - he repeats an idea to land it rather than polishing it once ("consume more stuff … that is your identity").
-  Keep his run-ons and repeats in the guide lines; the edit trims. Don't swap his words for neater ones.
-- **He names Claude openly** ("obviously i use claude for it"). Say it plainly; it's not a tool video, because the
-  point is the direction he gave it.
-- **Don't name his references** on camera (games, shows) unless he asks. Describe the feeling, or show it.
-- **Never write his experiences for him.** Use only facts from the repo's logs or his messages. Anything only he
-  knows goes in a **[YOU: …]** marker.
+Only two things are fixed: **the guardrails** below and **the page layout** at the end. Everything in between is your
+call, made fresh each time.
 
-## The hook
-1. Name the problem or the angle in the first 1.5s; the visual proves it by 3s (Instagram counts skips in the first 3s).
-2. One sentence, first person, said flat. Repeat it as lowercase on-screen text so it works muted.
-3. Lead with a confession or a limit, not a credential.
-4. Promise only what the video delivers. No claim he'd have to walk back (he rejected "I never designed this").
-5. Don't spend the best punchline in the hook; save it for the middle.
-6. Never: "you need to", "stop scrolling", "nobody talks about", "here's the part nobody tells you", emoji-caps text.
-7. Sound: a hit on frame 1 (ideally from his own work), then quiet room tone under the line. Never dead air at frame 0.
+When he corrects something, update this file in the same turn. Research and sources:
+`personal-brand/videos/HOOKS-AND-SCRIPTS.md` and `personal-brand/videos/research/`.
 
-## The script
-1. **The hook is the only line written word for word.** Everything else is 4–5 *specific* talking points (vague
-   bullets leave him blank on camera). Give an example line for each point, marked as a guide, not a script.
-2. **Each beat causes the next** ("but" / "so"), never "and then".
-3. **Show every struggle** as a screen recording or a photo. Don't just describe it.
-4. **Sound:** about 3 joke cues in the whole reel, each a recognisable sound landing in the gap *after* a line, never on
-   top of it. No clicks on every cut, no hit on every word. The take stays dry.
-5. **On camera stays calm.** His site's glitch edit language (24fps, on 2s, red/cyan split) lives on the B-roll only.
-6. **The take:** one soft sentence he finds on camera. Never "you should", and never an aphorism written to be quoted.
-7. **No outro, no CTA, no "follow for part 2".** End on the payoff, ideally matching the first frame so it loops.
-8. **Caption:** lowercase, one or two lines, telling a second joke the video didn't. No hashtag wall, no comment bait.
+---
 
-Banned phrasing: three-part escalations, more than one "not X but Y", one-word punch lists ("Taste. Is. Everything."),
-slogans as the lesson, a recap at the end.
+## 1. Find the story first (before writing a single line)
 
-## What to deliver
+Read what he gave you and answer these for yourself:
+
+- **What's the one simple idea?** If it takes two sentences, it isn't found yet. He often says three ideas at once.
+  Pick one and park the others for other videos (tell him which ones you parked).
+- **What's the tension?** Something wanted, something in the way, something that changed. No tension, no story. Just
+  a take.
+- **Where's the scene?** One real moment that shows the idea: a note he gave, a thing that broke, a choice he made.
+  Stories live in moments, not in opinions.
+- **What would the viewer not see coming?** That's the turn.
+
+Then pick the shape that fits:
+- a story (moment → problem → turn);
+- a reveal (question → search → answer);
+- a demo;
+- a rant that cracks into something honest;
+- a before/after;
+- a list told as a story.
+
+**Don't default to the last reel's structure.** Reorder what he said, cut most of it, open in the middle, end
+somewhere he didn't. If your angle goes past what he said, say so plainly in the thoughts so he can pull it back.
+
+## 2. The three questions (its.normss, his storytelling reference, 2026-11-28)
+
+The hook, and then every line after it, answers these:
+
+1. **What am I missing?** Open a curiosity gap that isn't closed until the end. It pulls the viewer forward.
+2. **Is this for me?** Give an early sign of who it's for (creators, people building something, people stuck on
+   "finding their style"), in the first line or on screen.
+3. **Why should I care?** Stakes, proof, a promised payoff. As big as possible, but **believable** first.
+
+**Simplicity is the multiplier.** It's easy to answer all three and hard to answer them simply. Cut the hook until
+nothing else can go.
+
+**Momentum:** every line ends on a **mini hook**: an open question, a "but", a half-reveal that makes the next line
+necessary. Keep re-answering "is this for me / is this worth it" as you go. A line that closes everything off is
+where people swipe.
+
+## 3. Guardrails (always)
+
+- **Truth.** Never write his experiences for him. Use only facts from his messages or the repo's logs. Anything only
+  he knows goes in a **[YOU: …]** marker. No hook he'd have to walk back (he rejected "I never designed this").
+- **His voice, not a tidied one** (his sample, 2026-11-28: "this is my tone or way of speaking"; full text in
+  `2026-11-12-identity/reel-r6.md` / git history of `reel.md`, round 7):
+  - he thinks out loud and corrects himself ("it's literally a framework. there is no framework.");
+  - he mimics the cliché he's arguing with (*"oh, there's a brand identity you need to figure out"*);
+  - he lists ordinary specifics;
+  - he says "obviously", "literally", "in this day and age";
+  - he repeats an idea to land it.
+
+  Keep it messy; the edit trims.
+- **Tone:** sincere, said straight. The edit makes the joke. Natural, never trying too hard. His tone references are
+  elliotisacoolguy, digital_spaghetti and maybe.quoteme.
+- **Words:** taste, style, identity. Not "branding" (to him it "takes the meaning out of stuff").
+- **He names Claude openly.** Don't name his references (games, shows) unless he asks; show them instead.
+- **Never:**
+  - "stop scrolling", "nobody talks about", "here's the part nobody tells you";
+  - one-word punch lists or slogans as the lesson;
+  - "you should";
+  - comment bait or "follow for part 2".
+
+## 4. Tools (use when they serve the story; skip when they don't)
+
+None of these is a rule. Pick per piece.
+
+- **Show, don't describe:** screen recordings, photos, his real notes.
+- **Link beats with "but" / "so"**, not "and then".
+- **Sound as punchline:** a recognisable sound in the gap *after* a line, or a dead-silent hold. Few, not many.
+- **The hit on frame 1** (from his own work) so the opening isn't dead air.
+- **Calm on camera, loud on B-roll:** the site's glitch edit language (24fps, on 2s, red/cyan split).
+- **A loop ending** that lands on the first frame.
+- **A caption that tells a second joke**, lowercase.
+- **Word-for-word vs. talking points:** the hook is usually fixed and the rest guided, but a tight piece may need
+  every line fixed, and a loose one may need only bullets. Decide.
+
+Length follows the story. Insta reels usually land at 20–60s; say why yours is the length it is.
+
+## 5. The page (fixed: his ask)
+
 Put it in `personal-brand/videos/YYYY-MM-DD-name/reel.md` (or `script.md` for long form). **Lines first, thoughts
 after, ADHD-friendly** (his note, 2026-11-28: "i want the page to be simple first i just want the lines and next all
-the thoughts and please make it adhd friendly"). The layout is `2026-11-12-identity/reel.md`:
-1. **🎬 THE LINES:** only what he says, numbered, one short block per line with a rule between. The hook is marked
-   "word for word". Then the caption. No notes, tables or directions in this part.
-2. **💭 THE THOUGHTS:** how to shoot it (4 bullets); then line by line, short bullets tagged 📺 on screen, 🔤 text,
-   🔊 sound, 💡 why/tip; then **✅ Your calls** as checkboxes; then a short **History** of rounds with his notes in his
-   words, at the very bottom.
+the thoughts and please make it adhd friendly").
+
+1. **🎬 THE LINES:** only what he says, numbered, one short block per line, with rules between. Mark which lines are
+   word for word. Then the caption. Nothing else in this part.
+2. **💭 THE THOUGHTS:**
+   - **The story** first: the one idea, the tension, the shape you chose and why. Answer the three questions in one
+     line each.
+   - What you **parked** from his notes for other videos.
+   - How to shoot it.
+   - Line by line, in short bullets tagged 📺 on screen, 🔤 text, 🔊 sound, 💡 why/tip.
+   - **✅ Your calls** as checkboxes.
+   - **History** of rounds at the very bottom.
 
 ADHD-friendly means:
 - short lines;
 - one idea per bullet;
 - bold on the key word;
-- white space and rules between blocks;
+- white space;
 - no tables and no long paragraphs.
 
-Length: Insta reels are 30–45s of finished edit. Talk longer on the day.
-
-Answer him short and direct, in edit terms. Give one recommended hook with a short defence, not five options.
-Commit the file by name (never `git add -A`).
+Answer him short and direct, in edit terms. Pick a direction and defend it; if there's a genuinely different angle
+worth seeing, show it as one alternative, not five. Commit the file by name (never `git add -A`).

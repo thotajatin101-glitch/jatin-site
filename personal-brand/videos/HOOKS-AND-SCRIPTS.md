@@ -66,3 +66,15 @@ Both open with a **confession, not a credential**.
   - talking points over a full script;
   - loops boosting replays.
 - **Unverified:** the "1.4 second" attention figure that gets passed around.
+
+---
+
+## Added 2026-11-28: its.normss on storytelling (his pick)
+His note: "I think this video explains storytelling a lot better than what we are doing right now"
+(https://www.instagram.com/p/DdUXS0Ipk6Y/). Read from the caption; the video itself needs a login.
+- **A hook answers three questions:**
+  - *What am I missing?* A curiosity gap that isn't closed until the end.
+  - *Is this for me?* An early sign of who it's for.
+  - *Why should I care?* Stakes, proof or a payoff: big, but believable.
+- **Simplicity** is the hard part, and what multiplies reach.
+- **Every sentence ends on a mini hook** to keep momentum. Keep reinforcing the three questions line by line.
