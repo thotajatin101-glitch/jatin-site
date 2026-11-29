@@ -1,27 +1,25 @@
 # Building my site — reel
 
-**~35 seconds · Instagram · round 9**
+**43 seconds · Instagram · round 10 (recorded)**
 
 ---
 
 # 🎬 THE LINES
 
-Lines 1, 6 and 7 are word for word.
-The rest are guides. Say them your way.
+**Round 10: as you recorded them** (voice memos, 2026-11-29). Cleaned track: `edit/voice-v1.m4a`, 43.3s.
 
 ---
 
-### 1 · HOOK — word for word
+### 1 · HOOK
 
 > **the contact page on my website is a flip phone.**
-> **it took twenty-seven rounds.**
-> **and i didn't write one line of code.**
+> **it took 27 rounds and i didn't write a single line of code.**
 
 ---
 
 ### 2
 
-> claude wrote all of it. obviously.
+> claude wrote all of it, obviously.
 > which sounds like the easy part's done, right?
 > but that's actually the problem.
 
@@ -30,37 +28,33 @@ The rest are guides. Say them your way.
 ### 3
 
 > because it'll make literally anything you ask for.
-> so if you don't know what you want…
-> you get what everyone gets. a template.
+> if you don't know what you want, you get what everyone gets.
+> a template.
 
 ---
 
 ### 4
 
-> so every round was just me, going "no."
-> "it's bland and flat."
-> "it's bulging out like a sore thumb."
+> so every round was just me whipping claude's ass to fix this and that.
 
 ---
 
 ### 5
 
-> and i only knew what was wrong
-> because of all the stuff i'd been consuming.
-> games, shows, artwork. stuff that has nothing to do with websites.
+> and if you guys didn't notice, my website was heavily inspired by persona 5 royale and cyberpunk 2077.
+> it is the stuff that i consumed, and it has nothing to do with the website.
 
 ---
 
-### 6 · the turn — word for word
+### 6
 
-> **that's the only part claude couldn't do.**
-> **knowing what i like.**
+> what's so personal about personal identity, if you don't know who you are?
 
 ---
 
-### 7 · the close — word for word
+### 7 · the close
 
-> **and THAT'S how you build an identity.**
+> **so go and find out who the fuck you are.**
 
 ---
 
@@ -163,4 +157,5 @@ The rest are guides. Say them your way.
 - **Round 7:** about **direction**, in your own words from your voice note.
 - **Round 8:** lines first, thoughts after, ADHD-friendly.
 - **Round 9:** your note: *"we are just making scripts out of whatever I say. I want you to think more freely and adaptively."* Rebuilt as a **reveal around the flip phone's 27 rounds**, with the three questions from its.normss.
+- **Round 10:** you recorded it (7 voice memos, 2026-11-29) and rewrote it as you went. Line 4 is "whipping claude's ass". Line 5 names Persona 5 Royale and Cyberpunk 2077 (your call; it overrides "don't name references"). Lines 6–7 are new. Audio: denoised, silences cut to ~0.2s, the false start "so everyone," and a drawn-out "so," before line 6 removed, about -15 LUFS. Word timing in `edit/timing.json`; shots in `storyboard.html`.
 - **Round 9b:** your note: *"we can also end it with 'and THAT'S how you build a identity.'"* Added as line 7.

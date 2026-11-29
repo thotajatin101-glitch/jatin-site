@@ -87,7 +87,10 @@ where people swipe.
 - **Tone:** sincere, said straight. The edit makes the joke. Natural, never trying too hard. His tone references are
   elliotisacoolguy, digital_spaghetti and maybe.quoteme.
 - **Words:** taste, style, identity. Not "branding" (to him it "takes the meaning out of stuff").
-- **He names Claude openly.** Don't name his references (games, shows) unless he asks; show them instead.
+- **He names Claude openly.** Don't name his references (games, shows) unless he asks; show them instead. If he names
+  them himself on the recording (he did on 2026-11-29: Persona 5 Royale, Cyberpunk 2077), his read wins.
+- **His recording is the final script.** He rewrites lines as he records; follow the audio, not the page, and update
+  the page to match.
 - **Never:**
   - "stop scrolling", "nobody talks about", "here's the part nobody tells you";
   - one-word punch lists or slogans as the lesson. **But a closing line in his own voice is his call** (his ending,

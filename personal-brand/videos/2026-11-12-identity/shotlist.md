@@ -1,5 +1,10 @@
 # Building my site — shot list
 
+> **2026-11-29: superseded by `storyboard.html` (round 2).** You recorded voice memos only, so the reel is voice-over:
+> no A-roll, every shot is graphics, timed to `edit/timing.json`. Still needed from you: **D** (screenshots of
+> Persona 5 Royale and Cyberpunk 2077, plus 3–4 other things you consume). C1 is optional. Line 5 is **scatter**
+> (no orbit, so no B3).
+
 **For the recording day.** Your voice sets the timing. Nothing gets animated until your takes are in.
 
 Your note: *"before you make anything i want you to make a shot list because end of the day for you to work on the
