@@ -72,6 +72,10 @@ brand and inside personal brand it will be videos and posts"):
 - **Title only, on the mixed-media background** (his round 10 note: "there are alot of stickers here i just want the
   title but i love the mixed media background"). No photo of him, no burst stickers, chips, stars or icons. Maximal is
   the background, not the count of things on top; the background scraps carry the topic.
+- **Reels edit (2026-11-29, identity reel):** monotone (paper / ink / grey) except real site elements (phone, chain,
+  cursor, site screens), which stay in colour; every cuss gets a buzzing beep and a censor bar. Clean his voice LIGHT
+  (his note: the heavy denoise was "muffled and not clear or crisp"). Engine: `personal-brand/kit/studio/video/reel-identity.js`
+  via `VENGINE=… VASSETS=… VNOCARD=1 render-video.mjs`, sound in `sfx-identity.py`.
 - **Reels: he does concept, I do the execution** and deliver rendered video (`personal-brand/kit/studio/render-reel.mjs`).
 - Round log: the white look in `personal-brand/kit/concepts/2026-11-21-white-look/README.md`; the dark look (rounds 1–10) is archived in `personal-brand/kit/archive/2026-11-09-dark-look/` ; `personal-brand/kit/index.html` shows both looks, one drop-down each.
 - **Videos: motion comes from physics, not keyframes** (site intro video, rounds 5–7, 2026-11-13; log

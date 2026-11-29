@@ -157,5 +157,6 @@
 - **Round 7:** about **direction**, in your own words from your voice note.
 - **Round 8:** lines first, thoughts after, ADHD-friendly.
 - **Round 9:** your note: *"we are just making scripts out of whatever I say. I want you to think more freely and adaptively."* Rebuilt as a **reveal around the flip phone's 27 rounds**, with the three questions from its.normss.
+- **Video v1 (2026-11-29):** your notes: the audio was "muffled and not clear or crisp" → re-cleaned light (voice-v2); "monotone except when we use elements from the website"; a buzzing beep on every cuss. First full cut: `edit/identity-reel-v1.mp4` (not committed, mp4s are ignored).
 - **Round 10:** you recorded it (7 voice memos, 2026-11-29) and rewrote it as you went. Line 4 is "whipping claude's ass". Line 5 names Persona 5 Royale and Cyberpunk 2077 (your call; it overrides "don't name references"). Lines 6–7 are new. Audio: denoised, silences cut to ~0.2s, the false start "so everyone," and a drawn-out "so," before line 6 removed, about -15 LUFS. Word timing in `edit/timing.json`; shots in `storyboard.html`.
 - **Round 9b:** your note: *"we can also end it with 'and THAT'S how you build a identity.'"* Added as line 7.
