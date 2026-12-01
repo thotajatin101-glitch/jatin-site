@@ -5,7 +5,7 @@
 import json, sys, wave, subprocess
 import numpy as np
 
-E = sys.argv[1]; SR = 48000; DUR = 43.3; N = int(DUR * SR) + SR
+E = sys.argv[1]; SR = 48000; SH = json.load(open(f'{sys.argv[1]}/shots.json')); DUR = SH['dur']; N = int(DUR * SR) + SR
 rng = np.random.default_rng(11)
 W = json.load(open(f'{E}/timing.json'))
 def wt(s, after=0):
@@ -49,7 +49,7 @@ def keys(n, t0, t1):
 TROUNDS = wt('rounds'); TDONE = wt('done', 8); TPROB = wt('problem', 10); TTEMP = wt('template', 18); TWHIP = wt('whipping', 19)
 TTHIS = wt('this', 23); TTHAT = wt('that', 23.9); TPER = wt('persona', 28); TCYB = wt('cyberpunk', 30); TGO = wt('go', 40.5)
 TFK = next((q['t'] for q in W if q.get('beep') and q['t'] > 40), 42.15)
-S = [0, 2.95, 4.55, 6.45, 8.2, 10.42, 12.3, 15.2, 19.4, 24.9, 28.6, 32.8, 36.5, 38.8, 40.55]
+S = SH['shots']
 
 put(ring(), 0.0); put(ring(), .95, .5)                                  # S1 the phone rings
 for i in range(27): put(blip(1800 + 40 * i, .02, .12), S[1] + .05 + i * (TROUNDS + .25 - S[1] - .05) / 27)   # S2 each round lands
@@ -67,6 +67,6 @@ pk = np.abs(out).max(); out = out / pk * .7 if pk > .7 else out
 def wav(p, x):
     with wave.open(p, 'wb') as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(SR); f.writeframes((np.clip(x, -1, 1) * 32767).astype('<i2').tobytes())
 wav(f'{E}/sfx.wav', out)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{E}/voice-v2.wav', '-i', f'{E}/sfx.wav', '-filter_complex',
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{E}/voice-v3.wav', '-i', f'{E}/sfx.wav', '-filter_complex',
   '[1]volume=-9dB[s];[0][s]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=9,alimiter=limit=0.84:level=false', '-ar', '48000', '-c:a', 'pcm_s24le', f'{E}/mix.wav'], check=True)
 print('sfx + mix ->', E)

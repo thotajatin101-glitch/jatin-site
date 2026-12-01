@@ -116,12 +116,12 @@
     ];
 
     // ---------------------------------------------------------------- the shots (start times = his words)
-    const S = [0, 2.95, 4.55, 6.45, 8.2, 10.42, 12.3, 15.2, 19.4, 24.9, 28.6, 32.8, 36.5, 38.8, 40.55], DUR = 43.3;
+    const SH = await (await fetch('/__reel/shots.json')).json(), S = SH.shots, DUR = SH.dur;   // written by voice-cut.py
     const W_ = s => WORDS.find(q => q.w.replace(/[^a-z0-9']/g, '') === s && true);
     const wt = (s, after = 0) => { const q = WORDS.find(q => q.t >= after && q.w.replace(/[^a-z0-9']/g, '') === s); return q ? q.t : after; };
     const T27 = wt('27'), TROUNDS = wt('rounds'), TCODE = wt('code'), TDONE = wt('done', 8), TBUT = wt('but', 10), TPROB = wt('problem', 10), TANY = wt('anything', 12),
       TTEMP = wt('template', 18), TWHIP = wt('whipping', 19), TTHIS = wt('this', 23), TTHAT = wt('that', 23.9), TPER = wt('persona', 28), TCYB = wt('cyberpunk', 30), TNOTH = wt('nothing', 34),
-      TPERS2 = wt('personal', 37.5), TID = wt('identity', 37.6), TGO = wt('go', 40.5), TFK = WORDS.find(q => q.beep && q.t > 40)?.t ?? 42.15;
+      TPERS2 = wt('personal', wt('personal') + .05), TID = wt('identity', 37.6), TGO = wt('go', 40.5), TFK = WORDS.find(q => q.beep && q.t > 40)?.t ?? 42.15;
     const NOTES = ['poorly modeled', 'plain, no textures', "it's bland and flat", 'bulging out like a sore thumb', 'too tilted to the left', 'looks like an overlay', 'too shaky'];
 
     function frame(t) {
