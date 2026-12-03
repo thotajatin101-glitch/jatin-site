@@ -4,6 +4,17 @@ Newest on top. Each entry: date · did · in flight · next · watch out.
 
 ---
 
+## 2026-12-03 · JATIN OS folder stage → a filing drawer (his screen recording)
+- **Did:** the one-hero-folder stage is replaced by a drawer: every live folder stacked a tab apart, tabs staggered,
+  the current one pulled open (CSS translate off `--cur`, .42s). Point / ◀ ▶ / keys / wheel / swipe browse; open,
+  tabs, viewer, BACK, Esc unchanged. Concept `docs/concepts/2026-12-03-os-folder-row/` (reference read, round 1
+  stills); tool `tests/browsers/osstage.mjs`. Tests updated (`.osCard.on` replaces `.osFolder`; load.mjs waits for
+  `.osDrawer`).
+- **In flight:** round 1 waits on his notes. Not deployed.
+- **Next:** his notes; the held idea (photo prints standing in the open folder) if he wants it.
+- **Watch out:** a card's tap focuses it; `focus` only selects on `:focus-visible`, or a finger's first tap would open.
+  `.osShot` still uses the `heroInR/L` keyframes, kept on purpose.
+
 ## 2026-11-23 · CONTACT phone breaking on an Android phone (a visitor's clip)
 - **Did:** his visitor's clip (Android Chrome) showed three failures:
   - CONTACT going white;

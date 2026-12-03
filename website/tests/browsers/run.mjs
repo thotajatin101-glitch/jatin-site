@@ -123,7 +123,7 @@ async function walk(name, engine, opts, base) {
     const os = await page.locator('.pcOS').boundingBox();
     if (!os || Math.abs(os.width - opts.viewport.width) > 2) fail(`OS not fullscreen (${os && Math.round(os.width)}px wide)`);
     // FLUX → straight onto its PHOTOS tab
-    await tapOrClick('.osFolder');
+    await tapOrClick('.osCard.on');   // FLUX is the folder pulled out at the start: one tap/click opens it
     await page.waitForSelector('.osGrid.photos .osPhoto', { timeout: 6000 }); await sleep(900);
     r.grids = [await checkGrid(page, 'flux photos', fail)];
     await shot('2-flux');

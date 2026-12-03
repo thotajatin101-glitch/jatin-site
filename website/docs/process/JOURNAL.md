@@ -13,6 +13,21 @@ by piece and marked "Oct 2026".
 
 
 
+## 2026-12-03 — the folders go in a drawer
+His note, with a screen recording of a site's filing drawer: "Instead of having each folder as a separate icon, I want
+them all to be there at the start so everyone can see what the different segments of the work are … the folders are all
+placed one by one … I also want the ability to shift by having scrollable buttons on the left and right, like the ones
+we have already."
+Read frame by frame: the folders are full-width cards stacked a tab apart, tabs staggered on three slots so every name
+reads; pointing at one slides the cards under it down and its front shows. Fast attack, long settle, no bounce.
+- The one hero folder and the scattered background folders are gone. Every live folder sits in the drawer from the
+  start, in the folder look it had (dithered back + tab, spine, papers, front flap, label sticker), with what's inside
+  on its front.
+- One `--cur` drives it: each card is a CSS translate off it, .42s on the reference's curve. Pointing, ◀ ▶, keys,
+  wheel and swipe all just change `--cur`. Opening is the same flap → dive as before.
+- Cut: the drifting background folders (every folder is on stage now), the slide-out / slam-in browse.
+Stills: `docs/concepts/2026-12-03-os-folder-row/` (`before/`, `round1/`).
+
 ## 2026-11-23 — the phone that ran out of breath
 
 Someone sent him a screen recording from an Android phone. His words: "That ui in contact page is glitching out

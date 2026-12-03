@@ -1010,20 +1010,22 @@ into tweens.
       breadcrumb path and a search box (typing jumps to the first match),
       and the grey [ HOW TO USE ] bar at the bottom (its text follows the
       view).
-    - **The folder system, from his reference video, re-cut digital**:
-      - ONE hero folder centre stage, seen at an angle: a back panel with a
-        tab, two ruled paper pages peeking, a front flap, and a dark spine
-        down the right. A square label sticker sits above it
-        (FLUX / MAGAZINE, BTN / STUDIO, OUTSTATION / FIELD WORK) and a
-        "01 / 03" count below.
-      - The other folders are scattered behind at three depths. **Depth is
-        pixelation, not blur**: far ones are tiny dithered bitmaps scaled up
-        with `image-rendering: pixelated`.
-      - Browse with ← / →, the side arrows, the wheel or a swipe. The hero
-        slides out quickly and the next one slams in with a little
-        overshoot; the background shifts and the stage re-tints to the
-        folder's colour. **Smooth eases, not `steps()`**: he read the
-        stepped motion as lag.
+    - **The folder system is a filing drawer** (his screen recording, 2026-12-03: "all there at the start so
+      everyone can see what the different segments of the work are … placed one by one"; concept
+      `website/docs/concepts/2026-12-03-os-folder-row/`). It replaced the one hero folder + scattered background
+      folders (stills in that concept's `before/`):
+      - Every live folder is a full-width card (`.osCard` in `.osDrawer`), stacked one tab (`--L`) apart, tabs on
+        three staggered slots (two on an upright phone) so every name reads. Each keeps the folder look: dithered
+        back + tab, spine, two ruled papers, the front flap with the label sticker and what's inside
+        (`40 PHOTOS · 7 EDITS`). The last folder's front peeks `--E` under its tab.
+      - The current folder is pulled open: the cards under it slide down. **One `--cur` on the drawer drives it**;
+        each card is `translateY(j·L + clamp(0,j−cur,1)·(100% − L − E))`, .42s `cubic-bezier(.16,.84,.24,1)`: the
+        reference's fast attack and long settle, no overshoot. Only transform moves. A closed folder's papers drop
+        behind its front (clean colour strip); the pulled one's ride up.
+      - Browse: pointing at a folder (mouse) pulls it, plus ◀ ▶ at the sides, ← → ↑ ↓, wheel, swipe either way, Tab,
+        the nav row, search. A finger taps to pull, taps again to open; keyboard focus pulls only on
+        `:focus-visible`. Textures are painted at the card's real size (`paintTex`, ResizeObserver).
+      - `node website/tests/browsers/osstage.mjs <out> [w h] [touch]` shoots it (scrubs the drawer's transitions).
       - Open (click, Return, or a nav link): the flap swings, the pages
         rise, then the camera **dives** into the folder (scale 2.6 + fade,
         240ms) and the contents arrive as a grid of tiles that pop in one by
@@ -1032,11 +1034,11 @@ into tweens.
         Oct 31). An empty tab shows a grey [ EMPTY ] box. Esc surfaces out.
       - **Every gradient is the site's 4×4 Bayer dither**, generated on a
         canvas once per colour and size (`dither()`, cached data URLs)
-        instead of the reference's film grain. Hero ≈ 3px cells like the
-        site; distant folders deliberately coarser.
+        instead of the reference's film grain. Folders ≈ 3px cells like the
+        site.
       - Folder ramps: FLUX pale pink → pink → purple, OUTSTATION pale cyan →
         cyan → blue (swapped Oct 30), BTN (off) pale acid → acid → green.
-    - Keys: on the stage ← / → browse, Return opens, Esc exits the OS;
+    - Keys: on the stage ← / → (and ↑ / ↓) browse, Return opens, Esc exits the OS;
       inside a folder the arrows move between tiles and Esc goes back;
       typing in search never triggers OS keys (Esc blurs it).
   - **Fullscreen (Oct 30, his ask: "easier for people to view my work"):**

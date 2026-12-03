@@ -210,45 +210,68 @@ body.apply #menuHint{display:none;}   /* menu keys that do nothing in apply mode
 .osInfo{flex:none;background:#bdb9ad;color:var(--os-ink);text-shadow:none;padding:.35em .9em;text-align:center;font-size:1.15em;
   border-top:3px solid var(--os-ink);}
 .osInfo b{font-weight:400;margin-right:.6em;}
-/* ---- the stage: one hero folder, the rest scattered at depth ---- */
-.osStage{flex:1;position:relative;overflow:hidden;touch-action:pan-y;   /* QA: a sideways finger drag was taken by the browser, so swipe never browsed */
-  --fc:#00f0d8;--fd:#1b3fd0;--shift:0%;
+/* ---- the stage: every folder in one drawer (his reference, 2026-12-03: "all there at the start so everyone
+   can see what the different segments of the work are", placed one by one). Seen from the front like a filing
+   drawer: each folder is a full-width card whose tab sticks up on its own slot (staggered, so every name reads),
+   stacked a tab's height apart. The current one is pulled open: the cards under it slide down to show its front.
+   Only transform moves; the slide is pure CSS off --cur. ---- */
+.osStage{flex:1;position:relative;overflow:hidden;
+  --fc:#00f0d8;--fd:#1b3fd0;
   background:radial-gradient(circle,rgba(239,233,220,.07) 22%,transparent 24%) 0 0/.5em .5em,
     radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--fc) 24%,#050608) 0%,#050608 72%);
   transition:background-color .1s steps(1);}
-.osBg{position:absolute;inset:-10%;transform:translateX(var(--shift));transition:transform .45s cubic-bezier(.2,.8,.2,1);will-change:transform;}
-/* depth by pixelation, not blur: far folders are tiny bitmaps scaled up */
-.bgF{position:absolute;display:block;width:7em;height:5.2em;image-rendering:pixelated;background-size:100% 100%;
-  transform:rotate(var(--r));clip-path:polygon(0 12%,34% 12%,40% 0,62% 0,62% 12%,100% 12%,100% 100%,0 100%);}
-.bgF.z0{width:4.5em;height:3.4em;opacity:.35;}
-.bgF.z1{width:6.5em;height:4.9em;opacity:.55;}
-.bgF.z2{width:9em;height:6.7em;opacity:.8;}
-.osHero{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2em;
-  will-change:transform,opacity;}   /* its own layer: browse + dive move it on the compositor */
+/* --L: one tab's height (the strip a closed folder shows) · --E: how much of the last folder's front peeks below
+   its tab · --n folders, --cur the open one. Folder j sits j tabs down, plus the open front's height if it's
+   below the open one: clamp(0, j - cur, 1) is that "if" */
+.osDrawer{position:absolute;left:5em;right:5em;top:4.4em;bottom:1.2em;overflow:hidden;touch-action:none;
+  --L:2.7em;--E:1.6em;--n:2;--cur:0;--tw:30%;--sl:.7em;
+  transform-origin:50% calc(var(--cur)*var(--L) + 45%);}
+.osCard{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;left:0;right:0;top:0;display:block;
+  height:calc(100% - (var(--n) - 1)*var(--L));
+  --tx:calc(1% + var(--s)*33.5%);
+  --clip:polygon(0 var(--L),calc(var(--tx) - var(--sl)) var(--L),var(--tx) 0,calc(var(--tx) + var(--tw)) 0,
+    calc(var(--tx) + var(--tw) + var(--sl)) var(--L),100% var(--L),100% 100%,0 100%);
+  transform:translateY(calc(var(--j)*var(--L) + clamp(0,var(--j) - var(--cur),1)*(100% - var(--L) - var(--E))));
+  transition:transform .42s cubic-bezier(.16,.84,.24,1);}   /* the reference's move: fast off the mark, long soft landing, no overshoot */
+/* the edge: an ink rule and the red/cyan split along the top of each folder, as layers inside the card
+   (a filter on a moving card would re-rasterise every frame) */
+.osCard>.fRim{position:absolute;inset:0;clip-path:var(--clip);}
+.fRim.k{background:var(--os-ink);transform:translateY(-.24em);}
+.fRim.r{background:rgba(255,0,72,.85);transform:translate(-.16em,-.12em);}
+.fRim.c{background:rgba(0,224,255,.85);transform:translate(.16em,-.12em);}
+.fBack,.fFront,.fPage,.fTab{position:absolute;image-rendering:pixelated;background-size:100% 100%;}
+.osCard .fBack{inset:0;clip-path:var(--clip);}
+.osCard .fBack::after{content:'';position:absolute;right:0;top:var(--L);bottom:0;width:1.1%;background:var(--fd);opacity:.85;}   /* the spine */
+.fTab{top:0;left:var(--tx);width:var(--tw);height:var(--L);display:flex;align-items:center;justify-content:center;gap:.5em;
+  clip-path:polygon(0 0,100% 0,calc(100% + var(--sl)) 100%,calc(0px - var(--sl)) 100%);color:var(--os-ink);text-shadow:none;}
+.fTab b{font-family:var(--font-menu);font-weight:400;font-size:1.45em;line-height:1;letter-spacing:var(--track);white-space:nowrap;
+  text-shadow:1px 0 0 rgba(255,255,255,.55);}
+.fTab i{font-style:normal;font-size:.85em;letter-spacing:.12em;opacity:.8;}
+.osCard:hover .fTab b,.osCard:focus-visible .fTab b{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.12em;}
+.osCard:focus-visible .fTab{outline:3px solid var(--os-paper);outline-offset:-5px;}
+.fIn{position:absolute;left:0;right:0;top:var(--L);bottom:var(--E);perspective:40em;}
+.osCard .fPage{left:2.5%;right:4%;top:.7em;bottom:0;background:#f4efe4 repeating-linear-gradient(90deg,transparent 0 .55em,rgba(5,6,8,.55) .55em .62em);
+  transform-origin:50% 100%;transition:transform .42s cubic-bezier(.16,.84,.24,1);}
+.osCard .fPage.p2{left:6%;right:2%;top:1.2em;background:#e3ddd0 repeating-linear-gradient(90deg,transparent 0 .7em,rgba(5,6,8,.45) .7em .76em);}
+.osCard:not(.on) .fPage{transform:translateY(1.8em);}   /* a closed folder's strip is clean colour (the reference); */
+.osCard.on .fPage.p1{transform:translateY(-.5em) rotate(-.6deg);}   /* pulled out, the papers ride up out of it */
+.osCard.on .fPage.p2{transform:translateY(-.25em) rotate(.4deg);}
+.osCard .fFront{left:0;right:0;top:2.2em;bottom:0;transform-origin:50% 100%;transition:transform .24s cubic-bezier(.2,.9,.3,1.2);
+  box-shadow:inset 0 .25em 0 rgba(255,255,255,.35);display:flex;align-items:flex-end;justify-content:space-between;gap:1em;padding:1.4em 1.6em;}
+.osCard .osLabel{align-self:flex-start;}
+.fMeta{display:flex;flex-direction:column;align-items:flex-end;gap:.35em;text-align:right;color:var(--os-ink);text-shadow:none;}
+.fMeta b{font-weight:400;font-size:1.15em;letter-spacing:.14em;background:var(--os-ink);color:var(--os-paper);padding:.15em .5em;}
+.fMeta span{font-size:1em;letter-spacing:.16em;background:var(--os-paper);padding:.1em .5em;}
+.osCard:not(.on) .fMeta span{visibility:hidden;}
+@media (prefers-reduced-motion:reduce){.osCard,.osCard .fPage{transition:none;}}
 .osLabel{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:6em;padding:.45em .7em .3em;
   background:var(--os-ink);border:2px solid var(--fc);box-shadow:.25em .25em 0 var(--fc);transform:rotate(-3deg);text-shadow:none;}
 .osLabel b{font-family:var(--font-menu);font-weight:400;font-size:2.2em;line-height:1;letter-spacing:var(--track);color:var(--fc);
   text-shadow:.05em 0 0 #ff2e88,-.05em 0 0 #00f0d8;}
 .osLabel span{font-size:.95em;letter-spacing:.2em;color:var(--os-paper);}
-/* the folder: back with tab, two paper pages, front flap — at an angle,
-   with a dithered spine down its right side (the reference's side view) */
-.osFolder{all:unset;cursor:pointer;position:relative;display:block;width:min(26em,70vw);aspect-ratio:1.42;
-  transform:perspective(60em) rotateY(-16deg) rotateX(6deg);transform-style:preserve-3d;
-  filter:drop-shadow(-.18em 0 0 rgba(255,0,72,.6)) drop-shadow(.18em 0 0 rgba(0,224,255,.6)) drop-shadow(.6em .9em 0 rgba(0,0,0,.55));
-  transition:transform .22s cubic-bezier(.2,.9,.3,1.3);}
-.osFolder:hover,.osFolder:focus-visible{transform:perspective(60em) rotateY(-12deg) rotateX(4deg) scale(1.03);}
-.fBack,.fFront,.fPage{position:absolute;image-rendering:pixelated;background-size:100% 100%;}
-.fBack{inset:0;clip-path:polygon(0 8%,30% 8%,35% 0,60% 0,64% 8%,100% 8%,100% 100%,0 100%);}
-.fBack::after{content:'';position:absolute;right:0;top:8%;bottom:0;width:4%;background:var(--fd);opacity:.85;}
-.fPage{left:5%;right:7%;top:12%;bottom:6%;background:#f4efe4 repeating-linear-gradient(90deg,transparent 0 .55em,rgba(5,6,8,.55) .55em .62em);
-  transform-origin:50% 100%;transition:transform .24s cubic-bezier(.2,.9,.3,1.2);}
-.fPage.p2{left:9%;right:4%;top:16%;background:#e3ddd0 repeating-linear-gradient(90deg,transparent 0 .7em,rgba(5,6,8,.45) .7em .76em);}
-.fFront{left:0;right:0;top:22%;bottom:0;transform-origin:50% 100%;transition:transform .24s cubic-bezier(.2,.9,.3,1.2);
-  box-shadow:inset 0 .25em 0 rgba(255,255,255,.35);}
-.osCount{font-size:1.2em;letter-spacing:.3em;color:var(--os-paper);opacity:.75;}
 .osArrow{all:unset;cursor:pointer;position:absolute;top:50%;z-index:3;transform:translateY(-50%);
-  font-size:2.4em;padding:.2em .45em;color:var(--fc);background:rgba(5,6,8,.65);border:2px solid var(--fc);text-shadow:none;}
-.osArrow.l{left:1.2em;}.osArrow.r{right:1.2em;}
+  font-size:1.9em;padding:.2em .45em;color:var(--fc);background:rgba(5,6,8,.65);border:2px solid var(--fc);text-shadow:none;}
+.osArrow.l{left:.7em;}.osArrow.r{right:.7em;}
 /* BACK + the PHOTOS / EDITS tabs are MENU PLATES (his ask: "something with
    our menu button design"): near-black plate cut on a slant, Cyberway with the
    glitch split, mono accent numbers, the moving dither. BACK bleeds off the
@@ -299,28 +322,18 @@ body.apply #menuHint{display:none;}   /* menu keys that do nothing in apply mode
 .osTabs .osPlate:last-child .osTab{padding-right:1.4em;clip-path:polygon(var(--slant) 0,100% 0,100% 100%,0 100%);}   /* bleeds off the right edge */
 .pcOS .osTab small{letter-spacing:.1em;}
 .osArrow:hover,.osArrow:focus-visible{background:var(--fc);color:var(--os-ink);}
-/* browse: quick slide-out, the next one slams in with a little overshoot.
-   Smooth eases (the stepped version read as lag) and ONLY transform +
-   opacity — animating filter re-rasterised the folder every frame */
-.osHero.out-l{animation:heroOutL .13s cubic-bezier(.5,0,.9,.5) both;}
-.osHero.out-r{animation:heroOutR .13s cubic-bezier(.5,0,.9,.5) both;}
-.osHero.in-r{animation:heroInR .3s cubic-bezier(.15,.9,.25,1.25) both;}
-.osHero.in-l{animation:heroInL .3s cubic-bezier(.15,.9,.25,1.25) both;}
-@keyframes heroOutL{to{transform:translateX(-26%) scale(.88);opacity:0;}}
-@keyframes heroOutR{to{transform:translateX(26%) scale(.88);opacity:0;}}
+/* the viewer's slide-in (shared with the old hero browse) */
 @keyframes heroInR{from{transform:translateX(30%) scale(1.1);opacity:0;}to{transform:none;opacity:1;}}
 @keyframes heroInL{from{transform:translateX(-30%) scale(1.1);opacity:0;}to{transform:none;opacity:1;}}
-/* open: flap swings, pages rise, then the dive */
-.osStage.opening .fFront{transform:rotateX(-58deg);}
-.osStage.opening .fPage.p1{transform:translateY(-14%) rotate(-3deg);}
-.osStage.opening .fPage.p2{transform:translateY(-8%) rotate(2deg);}
-.osStage.diving .osHero{animation:dive .24s cubic-bezier(.6,0,.9,.6) both;}
-.osStage.diving .osBg{animation:bgDive .24s ease-in both;}
+/* open: the flap swings, the papers rise, then the camera dives into the open folder */
+.osStage.opening .osCard.on .fFront{transform:rotateX(-58deg);}
+.osStage.opening .osCard.on .fPage.p1{transform:translateY(-14%) rotate(-3deg);}
+.osStage.opening .osCard.on .fPage.p2{transform:translateY(-8%) rotate(2deg);}
+.osStage.diving .osDrawer{animation:dive .24s cubic-bezier(.6,0,.9,.6) both;}
 @keyframes dive{to{transform:scale(2.6) translateY(4%);opacity:0;}}
-@keyframes bgDive{to{opacity:0;}}
-.osStage.surfacing .osHero{animation:surface .26s cubic-bezier(.15,.9,.25,1.15) both;}
+.osStage.surfacing .osDrawer{animation:surface .26s cubic-bezier(.15,.9,.25,1.15) both;}
 @keyframes surface{from{transform:scale(2.6) translateY(4%);opacity:0;}to{transform:none;opacity:1;}}
-.osStage.inside .osHero,.osStage.inside .osBg,.osStage.inside .osArrow{visibility:hidden;}
+.osStage.inside .osDrawer,.osStage.inside>.osArrow{visibility:hidden;}
 /* ---- inside a folder: the contents grid ---- */
 .osGridV{position:absolute;inset:0;overflow-y:auto;padding:5.4em 3em 2.2em;container-type:size;
   scrollbar-width:auto;scrollbar-color:var(--os-paper) var(--os-ink);}
@@ -432,7 +445,13 @@ body.apply #menuHint{display:none;}   /* menu keys that do nothing in apply mode
   .osPlate{font-size:1.25em;}
   .osPlate.back,.osTabs{top:.6em;}
   .osSearch input{width:6em;}
-  .osArrow{font-size:1.7em;}.osArrow.l{left:.3em;}.osArrow.r{right:.3em;}
+  .osArrow{font-size:1.5em;}.osArrow.l{left:.25em;}.osArrow.r{right:.25em;}
+  /* two tab slots, not three: a long name needs half the width on an upright phone */
+  .osDrawer{left:3.2em;right:3.2em;top:5.2em;--tw:47%;--L:2.5em;}   /* clear of BACK */
+  .osCard{--tx:calc(var(--s2)*53%);}
+  .fTab b{font-size:1.2em;}
+  .osCard .fFront{flex-direction:column;align-items:flex-start;padding:1em;}
+  .fMeta{align-items:flex-start;text-align:left;}
   .osGridV{padding:5em 1.2em 1.4em;}
 }
 #shardbg svg{
@@ -4191,16 +4210,30 @@ void main(){
     x.putImageData(img,0,0);return c;
   }
   function mix3(a,b,t){return a.map((v,i)=>Math.round(v+(b[i]-v)*t));}
-  const folderHTML=f=>`<div class="fBack" style="background-image:url(${dither([f.ramp[1],f.ramp[2],'#140a2a'],150,106,1,1)})"></div>
-    <div class="fPage p1"></div><div class="fPage p2"></div>
-    <div class="fFront" style="background-image:url(${dither(f.ramp,150,84,1,0)})"></div>`;   /* ~3px dither cells at hero size, like the site */
-  let cur=0,view='stage',busyT=0,gsel=0;
+  /* one folder in the drawer: edge layers, back with its tab, two papers, the front with its sticker.
+     Textures are painted by paintTex() at the card's real size (~3px dither cells, like the site) */
+  const tally=f=>f.tabs.map(t=>{const n=t.sets.reduce((a,x)=>a+media(x).length,0);return n?n+' '+(n===1?t.name.replace(/S$/,''):t.name):'';}).filter(Boolean).join(' · ');
+  const cardHTML=(f,j)=>`<button class="osCard" style="--j:${j};--s:${j%3};--s2:${j%2}" data-i="${j}" aria-label="${f.name} ${f.tag.toLowerCase()}: ${tally(f).toLowerCase()}">
+      <i class="fRim k"></i><i class="fRim r"></i><i class="fRim c"></i>
+      <span class="fBack"></span>
+      <span class="fTab"><i>${pad2(j+1)}</i><b>${f.name}</b></span>
+      <span class="fIn"><span class="fPage p1"></span><span class="fPage p2"></span>
+        <span class="fFront"><span class="osLabel"><b>${f.name}</b><span>${f.tag}</span></span>
+          <span class="fMeta"><b>${tally(f)||'EMPTY'}</b><span class="fGo"></span></span></span></span></button>`;
+  let texAt='';
+  function paintTex(){
+    const d=os&&os.querySelector('.osDrawer'),c=d&&d.querySelector('.osCard');if(!c||!c.offsetWidth)return;
+    const q=v=>Math.max(8,Math.round(v/3/8)*8),W=q(c.offsetWidth),H=q(c.offsetHeight),fr=c.querySelector('.fFront'),FH=q(fr.offsetHeight),TW=q(c.querySelector('.fTab').offsetWidth);
+    const k=[W,H,FH,TW].join();if(k===texAt)return;texAt=k;
+    d.querySelectorAll('.osCard').forEach((c,j)=>{const f=FOLDERS[j];
+      c.querySelector('.fBack').style.backgroundImage=`url(${dither([f.ramp[1],f.ramp[2],'#140a2a'],W,H,1,1)})`;
+      c.querySelector('.fTab').style.backgroundImage=`url(${dither([f.ramp[0],f.ramp[1],f.ramp[1]],TW,8,1,0)})`;
+      c.querySelector('.fFront').style.backgroundImage=`url(${dither(f.ramp,W,FH,1,0)})`;});
+  }
+  let cur=0,view='stage',gsel=0;
   function buildOS(){
     const d=new Date(),M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
     os=document.createElement('div');os.className='pcOS';os.setAttribute('role','dialog');os.setAttribute('aria-label','JATIN OS');
-    /* scattered background folders: three depth bands, pixelated by distance */
-    const bg=Array.from({length:14},(_,i)=>{const f=FOLDERS[i%FOLDERS.length],z=i%3,x=(i*37%100),y=(i*53%86)+4;
-      return `<i class="bgF z${z}" style="left:${x}%;top:${y}%;--r:${(i*29%40)-20}deg;background-image:url(${dither(f.ramp,z===0?16:z===1?24:32,z===0?12:z===1?18:24,z===0?3:2,0)})"></i>`;}).join('');
     os.innerHTML=`<div class="osTop"><span>LAST UPDATED: ${UPDATED}</span><span class="osClock"></span></div>
       <header class="osHead"><b class="osTitle">JATIN<em>SPACE</em></b>
         <span class="osBtns" aria-hidden="true"><i></i><i></i></span></header>
@@ -4208,15 +4241,10 @@ void main(){
         <span class="osPath"></span>
         <label class="osSearch"><input type="text" placeholder="search folders..." aria-label="Search folders" spellcheck="false"><span aria-hidden="true">⌕</span></label></nav>
       <div class="osStage">
-        <div class="osBg">${bg}</div>
         <span class="osPlate back off"><button class="osBack" aria-label="Back one level" disabled><i>◀</i><span>BACK</span></button></span>
         <div class="osTabs" role="tablist" hidden></div>
         <button class="osArrow l" aria-label="Previous folder">◀</button><button class="osArrow r" aria-label="Next folder">▶</button>
-        <div class="osHero">
-          <div class="osLabel"><b></b><span></span></div>
-          <button class="osFolder" aria-label="Open folder"></button>
-          <div class="osCount"></div>
-        </div>
+        <div class="osDrawer" role="group" aria-label="Folders" style="--n:${FOLDERS.length}">${FOLDERS.map(cardHTML).join('')}</div>
         <div class="osGridV" hidden><div class="osGrid"></div></div>
         <div class="osView" hidden role="group" aria-label="Photo viewer">
           <button class="osArrow l" aria-label="Previous photo">◀</button>
@@ -4267,7 +4295,19 @@ void main(){
       if(zs<=1&&view==='viewer'&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))viewPhoto(vi+(dx<0?1:-1),dx<0?1:-1);
       else if(zs<=1&&view==='viewer'&&dy>80&&dy>Math.abs(dx)*1.5)closeView();};
     shotEl.addEventListener('pointerup',lift);shotEl.addEventListener('pointercancel',lift);
-    os.querySelector('.osFolder').addEventListener('click',openFolder);
+    /* the drawer: a mouse resting on a folder pulls it open (the reference's browse); a click on the open one
+       opens it. On a finger the first tap pulls it, the next opens. A drag of 50px+ either way browses */
+    const dr=os.querySelector('.osDrawer');let dx0=null,dragged=false;
+    dr.querySelectorAll('.osCard').forEach(c=>{const j=+c.dataset.i;
+      c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&view==='stage'&&!e.buttons)select(j);});
+      c.addEventListener('focus',()=>{if(view==='stage'&&j!==cur&&c.matches(':focus-visible'))select(j);});   /* keyboard focus only: a tap focuses too, and must not open on the first tap */
+      c.addEventListener('click',()=>{if(dragged||view!=='stage')return;if(j!==cur){select(j);return;}openFolder();});});
+    dr.addEventListener('pointerdown',e=>{dx0=[e.clientX,e.clientY];dragged=false;});
+    dr.addEventListener('pointercancel',()=>{dx0=null;});
+    dr.addEventListener('pointerup',e=>{if(!dx0)return;const dx=e.clientX-dx0[0],dy=e.clientY-dx0[1];dx0=null;
+      const d=Math.abs(dx)>Math.abs(dy)?dx:dy;if(Math.abs(d)<50||view!=='stage')return;dragged=true;swap(d<0?1:-1);
+      setTimeout(()=>{dragged=false;},0);});
+    if(window.ResizeObserver)new ResizeObserver(()=>paintTex()).observe(dr);
     os.querySelector('.osTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)setTab(+b.dataset.tab);});
     os.querySelector('.osPath').addEventListener('click',e=>{const b=e.target.closest('[data-up]');if(b)climb(b.dataset.up);});
     os.querySelector('.osBack').addEventListener('click',()=>{if(view==='viewer')closeView();else if(view==='grid')up();else if(view==='stage')close();});   /* from the folders BACK leaves the computer */
@@ -4288,19 +4328,14 @@ void main(){
     os.querySelector('.osStage').addEventListener('wheel',e=>{if(view!=='stage')return;const now=performance.now();
       if(now-wheelT<420)return;const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(Math.abs(d)<8)return;
       wheelT=now;e.preventDefault();swap(d>0?1:-1);},{passive:false});
-    let sx0=null;
-    os.querySelector('.osStage').addEventListener('pointerdown',e=>{sx0=e.clientX;});
-    os.querySelector('.osStage').addEventListener('pointercancel',()=>{sx0=null;});
-    os.querySelector('.osStage').addEventListener('pointerup',e=>{if(sx0==null)return;const dx=e.clientX-sx0;sx0=null;
-      if(view==='stage'&&Math.abs(dx)>50)swap(dx<0?1:-1);});
-    paintHero(0);
+    select(0);paintTex();
   }
   function setHow(){const k=os.querySelector('.osBack');k.disabled=view==='busy';k.parentNode.classList.toggle('off',k.disabled);setPath();
     const B='◀ '+k.querySelector('span').textContent;          /* the plate's own label, so the words match the screen */
     const T=TOUCH.matches,tabs=FOLDERS[cur].tabs.length>1,none=view==='grid'&&!shots().length,
       ed=view==='grid'&&(shots()[0]||{}).vid,thing=ed?'an edit':'a photo',verb=ed?'play it':'view it';
     os.querySelector('.osHow').textContent=view==='stage'
-    ?(T?'swipe or ◀ ▶ to browse · tap the folder to open · '+B+' to the computer':'◀ ▶ browse · enter or click to open · esc or '+B+' to the computer')
+    ?(T?'tap a folder or swipe to pull it out · tap it again to open · '+B+' to the computer':'point at a folder or ◀ ▶ to pull it out · enter or click to open · esc or '+B+' to the computer')
     :isVid()?(T?'tap the picture for controls · ◀ ▶ previous / next edit · '+B+' closes it':'space plays / pauses · ◀ ▶ previous / next edit · esc or '+B+' closes it')
     :view==='viewer'?(T?'swipe for next · pinch or double-tap to zoom · swipe down or '+B+' to close'
       :'◀ ▶ previous / next · scroll or double-click to zoom · drag to move · esc or '+B+' to close')
@@ -4308,31 +4343,27 @@ void main(){
     :T?(tabs?'tap a tab to switch · tap '+thing+' to '+verb+' · '+B+' goes back':'tap '+thing+' to '+verb+' · '+B+' goes back')
       :(tabs?'keys 1 · 2 or click to switch tabs · ':'')+'arrows move · enter or click to '+verb+' · esc or '+B+' goes back';}
   if(TOUCH.addEventListener)TOUCH.addEventListener('change',()=>{if(os)setHow();});
-  function paintHero(dir){
+  /* pull folder i out of the drawer: the cards under it slide down (CSS, off --cur), the stage takes its colour */
+  function select(i){
+    cur=(i+FOLDERS.length)%FOLDERS.length;
     const f=FOLDERS[cur],st=os.querySelector('.osStage');
     st.style.setProperty('--fc',f.ramp[1]);st.style.setProperty('--fd',f.ramp[2]);
-    os.querySelector('.osFolder').innerHTML=folderHTML(f);
-    os.querySelector('.osLabel b').textContent=f.name;os.querySelector('.osLabel span').textContent=f.tag;
-    os.querySelector('.osCount').textContent=String(cur+1).padStart(2,'0')+' / '+String(FOLDERS.length).padStart(2,'0');
-    setPath();
-    os.querySelectorAll('.osNav [data-go]').forEach((a,i)=>a.classList.toggle('on',i===cur));
-    st.style.setProperty('--shift',(-cur*4)+'%');           /* the background folders drift with the browse */
-    const h=os.querySelector('.osHero');h.classList.remove('in-l','in-r','out-l','out-r');
-    if(dir){void h.offsetWidth;h.classList.add(dir>0?'in-r':'in-l');}
-    setHow();
+    os.querySelector('.osDrawer').style.setProperty('--cur',cur);
+    os.querySelectorAll('.osCard').forEach((c,j)=>{c.classList.toggle('on',j===cur);c.setAttribute('aria-current',j===cur);
+      c.querySelector('.fGo').textContent=TOUCH.matches?'▸ TAP TO OPEN':'▸ CLICK TO OPEN';});
+    os.querySelectorAll('.osNav [data-go]').forEach((a,j)=>a.classList.toggle('on',j===cur));
+    setPath();setHow();
   }
+  /* keys, arrows and the wheel step one folder; focus follows so Return opens what's showing */
   function swap(dir,to){
-    if(view!=='stage'||performance.now()<busyT)return;busyT=performance.now()+260;
-    const h=os.querySelector('.osHero');
-    h.classList.remove('in-l','in-r');void h.offsetWidth;h.classList.add(dir>0?'out-l':'out-r');
-    later(()=>{cur=to!=null?to:(cur+dir+FOLDERS.length)%FOLDERS.length;paintHero(dir);},120);
+    if(view!=='stage')return;
+    select(to!=null?to:cur+dir);
+    const c=os.querySelectorAll('.osCard')[cur];if(c&&os.contains(document.activeElement)&&document.activeElement!==c&&!/INPUT/.test(document.activeElement.tagName))c.focus({preventScroll:true});
   }
-  function goTo(i,openIt){if(i===cur){if(openIt)openFolder();return;}swap(i>cur?1:-1,i);if(openIt)later(openFolder,440);}
+  function goTo(i,openIt){if(i===cur){if(openIt)openFolder();return;}swap(0,i);if(openIt)later(openFolder,440);}
   function openFolder(){
     if(view!=='stage')return;view='busy';
     const st=os.querySelector('.osStage'),f=FOLDERS[cur];
-    /* a parked browse slide-in would replay when surface hands the hero back to it — the ghost on the way out */
-    os.querySelector('.osHero').classList.remove('in-l','in-r','out-l','out-r');
     st.classList.add('opening');                            /* flap swings, pages rise */
     later(()=>{st.classList.add('diving');},260);           /* camera dives into the folder */
     later(()=>{

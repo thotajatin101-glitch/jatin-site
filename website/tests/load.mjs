@@ -147,7 +147,7 @@ async function boot() {
   const early = [...reqs.values()].filter(isPhoto).length;
   await sleep(1500);                                                   // the computer lands, chains snap
   const tOS = Date.now();
-  while (!(await js(`!!document.querySelector('.pcOS.on .osHero')`))) {
+  while (!(await js(`!!document.querySelector('.pcOS.on .osDrawer')`))) {
     if (Date.now() - tOS > 30000) throw new Error('the computer never opened');
     await key('Enter'); await sleep(400);
   }
