@@ -13,6 +13,17 @@ by piece and marked "Oct 2026".
 
 
 
+## 2026-12-03 (later) — a folder is a folder
+His note on round 1, with two screenshots: "design and proportions are kind of flawed and weird … and a 3rd folder for
+3d animations." The folder had been stretched to whatever the screen was: a letterbox slab on his desktop, a tall poster
+on a tall window, its papers reading as a piano keyboard and its front an empty field.
+- The folder now has one shape: its front is 2.3 wide to 1 tall, shallow like the reference's cards, and the drawer is
+  sized to fit that shape into the room, centred under BACK. Phones keep their own taller shape.
+- The folders stand in a drawer lip, so the bottom one ends in the cabinet, not a cut.
+- Papers became a lined sheet and a bordered print; the front carries the folder's number, huge and outlined.
+- A third folder: 3D · ANIMATIONS, in acid, empty and saying so until his renders come in.
+Stills: `docs/concepts/2026-12-03-os-folder-row/round2/`.
+
 ## 2026-12-03 — the folders go in a drawer
 His note, with a screen recording of a site's filing drawer: "Instead of having each folder as a separate icon, I want
 them all to be there at the start so everyone can see what the different segments of the work are … the folders are all

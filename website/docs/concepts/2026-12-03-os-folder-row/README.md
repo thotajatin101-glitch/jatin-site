@@ -52,7 +52,40 @@ opening, inside, back out.
 Tool: `node tests/browsers/osstage.mjs <outDir> [w h] [touch]` shoots the stage, a pointed pull, key browses and the
 open, scrubbing the drawer's own transitions by time (live screenshots take ~2s under software GL).
 
-**Waiting on his notes.**
+## Round 2 (built)
+
+His note on round 1 (two screenshots in `round1-his-notes/`: a wide desktop and a tall window):
+
+> "you can see that design and proportions are kind of flawed and weird so u have to work on fixing that. and a 3rd
+> folder for 3d animations."
+
+What was wrong, read off his screenshots:
+- **The folder had no shape of its own.** It stretched to fill the stage: a letterbox slab on a wide screen, a tall
+  poster on a tall window. A folder is a folder whatever the screen.
+- **The papers read as a piano keyboard** (vertical rules on a thin strip).
+- **The front was a big empty field**: sticker top-left, a tag bottom-right, nothing between.
+- **The drawer started under BACK** and the last folder ran off the bottom in a cut.
+- On a narrower drawer, OUTSTATION spilled out of its tab and its sticker.
+
+Built:
+- **A fixed folder shape**: the pulled front is 2.3 wide to 1 tall on desktop (shallow and wide, like his
+  reference's cards), 1.2 on an upright phone, 2.7 sideways. The drawer takes whichever is tighter, the width beside
+  the arrows or what the height allows (capped at 70em), and sits centred below BACK.
+- **The drawer lip**: a dark cabinet front with a paper label (`JATINSPACE · 03 FOLDERS`). The folders stand in it,
+  so the last one ends in the drawer instead of being cut by the frame.
+- **Papers**: a lined sheet (blue rules, pink margin) and a print in a white border behind it.
+- **The front**: the folder's number huge and outlined, tilted, bleeding off the right, behind the sticker and the tags.
+- **Type scales with the drawer**: tab names and stickers size off its width, so OUTSTATION always fits.
+- **Slimmer tabs** (2.3em) so three folders don't eat the height.
+- **3D · ANIMATIONS**: the third folder, acid → green (the palette's loudest colour, free while BTN is off). One
+  RENDERS tab, empty for now: its front says COMING SOON and inside is the [ EMPTY ] box. The monitor's CRT nav row
+  reads FLUX | OUTSTATION | 3D.
+- Fixed in passing: an empty folder with one tab no longer tells you to "click PHOTOS".
+
+Stills `round2/`: 1–3 desktop with FLUX / OUTSTATION / 3D pulled, 4 inside 3D, 5 the tall window from his note,
+6 a short laptop, 7 phone, 8 phone sideways.
+
+**Waiting on his notes.** Open question for him: the 3D folder's name (3D · ANIMATIONS) and its tab name (RENDERS).
 
 ## Ideas held back (his call)
 

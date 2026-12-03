@@ -28,7 +28,7 @@ await sleep(3000);
 for (let i = 0; i < 6 && !(await page.evaluate(() => MonitorFX.isOpen())); i++) { await page.keyboard.press('Enter'); await sleep(700); }
 await page.waitForSelector('.pcOS.full', { timeout: 15000 });
 await sleep(900);
-const shot = (n) => page.screenshot({ path: path.join(out, n + '.jpg'), quality: 82 });
+const shot = (n) => page.screenshot({ path: path.join(out, n + '.jpg'), quality: 82, timeout: 90000 });
 await shot('1-stage');
 // film a move: trigger it, freeze every running CSS animation / transition, then
 // scrub them by time and take a frame per step (live screenshots take ~2s under software GL)
@@ -39,7 +39,7 @@ const film = async (name, act, ms = 600, step = 40) => {
   let k = 0;
   for (let t = 0; t <= ms; t += step) {
     await page.evaluate((t) => window.__A.forEach((a) => { a.currentTime = t; }), t);
-    await page.screenshot({ path: path.join(d, String(k++).padStart(3, '0') + '.jpg'), quality: 70 });
+    await page.screenshot({ path: path.join(d, String(k++).padStart(3, '0') + '.jpg'), quality: 70, timeout: 90000 });
   }
   await page.evaluate(() => window.__A.forEach((a) => a.play()));
   await sleep(ms);
@@ -59,4 +59,8 @@ await page.keyboard.press('Enter'); await sleep(250); await shot('7-opening'); a
 await shot('8-inside');
 await page.keyboard.press('Escape'); await sleep(600);
 await shot('9-surfaced');
+// the last folder: pulled, then opened (an empty one shows its [ EMPTY ] box)
+await page.evaluate(() => { const n = document.querySelectorAll('.osCard').length; for (let i = 0; i < n; i++) if (document.querySelectorAll('.osCard')[n - 1].classList.contains('on')) break; else document.querySelector('.osStage>.osArrow.l').click(); });
+await sleep(700); await shot('10-last-pulled');
+await page.keyboard.press('Enter'); await sleep(1500); await shot('11-last-inside');
 await b.close(); srv.close();

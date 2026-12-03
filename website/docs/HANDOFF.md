@@ -4,6 +4,19 @@ Newest on top. Each entry: date · did · in flight · next · watch out.
 
 ---
 
+## 2026-12-03 (later) · JATIN OS drawer round 2: real folder shape + a 3D folder
+- **Did:** his note on round 1 ("design and proportions are kind of flawed and weird … and a 3rd folder for 3d
+  animations"). The folder had stretched to the screen; now the pulled front has a fixed shape (`--A` 2.3 desktop,
+  1.2 upright phone, 2.7 sideways) and the drawer is sized and centred to it with container units on `.osStage`.
+  Drawer lip (`.osLip`), lined sheet + bordered print for papers, the outline number on each front, tab and sticker
+  type scaled by `cqw`. Third folder 3D · ANIMATIONS (acid, one empty RENDERS tab, front says COMING SOON); CRT nav row
+  includes 3D. Empty one-tab folders no longer hint "click PHOTOS". `osstage.mjs` also shoots the last folder.
+  Stills `docs/concepts/2026-12-03-os-folder-row/round2/`.
+- **In flight:** round 2 waits on his notes. Not deployed.
+- **Next:** his notes; his 3D renders → a set in `docs/tools/videos.mjs` SETS, listed in the 3D folder's RENDERS tab.
+- **Watch out:** `tests/check.mjs` fails a tab that names a set that doesn't exist, so the 3D tab stays `sets:[]`
+  until the renders are made.
+
 ## 2026-12-03 · JATIN OS folder stage → a filing drawer (his screen recording)
 - **Did:** the one-hero-folder stage is replaced by a drawer: every live folder stacked a tab apart, tabs staggered,
   the current one pulled open (CSS translate off `--cur`, .42s). Point / ◀ ▶ / keys / wheel / swipe browse; open,

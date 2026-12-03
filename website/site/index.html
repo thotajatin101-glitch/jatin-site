@@ -215,7 +215,7 @@ body.apply #menuHint{display:none;}   /* menu keys that do nothing in apply mode
    drawer: each folder is a full-width card whose tab sticks up on its own slot (staggered, so every name reads),
    stacked a tab's height apart. The current one is pulled open: the cards under it slide down to show its front.
    Only transform moves; the slide is pure CSS off --cur. ---- */
-.osStage{flex:1;position:relative;overflow:hidden;
+.osStage{flex:1;position:relative;overflow:hidden;container-type:size;
   --fc:#00f0d8;--fd:#1b3fd0;
   background:radial-gradient(circle,rgba(239,233,220,.07) 22%,transparent 24%) 0 0/.5em .5em,
     radial-gradient(ellipse at 50% 55%,color-mix(in srgb,var(--fc) 24%,#050608) 0%,#050608 72%);
@@ -223,9 +223,22 @@ body.apply #menuHint{display:none;}   /* menu keys that do nothing in apply mode
 /* --L: one tab's height (the strip a closed folder shows) · --E: how much of the last folder's front peeks below
    its tab · --n folders, --cur the open one. Folder j sits j tabs down, plus the open front's height if it's
    below the open one: clamp(0, j - cur, 1) is that "if" */
-.osDrawer{position:absolute;left:5em;right:5em;top:4.4em;bottom:1.2em;overflow:hidden;touch-action:none;
-  --L:2.7em;--E:1.6em;--n:2;--cur:0;--tw:30%;--sl:.7em;
+.osDrawer{position:absolute;left:0;right:0;margin:0 auto;overflow:hidden;touch-action:none;
+  --L:2.3em;--E:2em;--n:2;--cur:0;--tw:30%;--sl:.6em;container-type:inline-size;
+  /* a folder has a real shape (round 2, his note: "proportions are kind of flawed and weird"): the pulled front is
+     --A wide to 1 tall, whatever the screen. Width is the room left beside the arrows, or what the height allows, or
+     a cap; the drawer is that front + one tab per folder + the lip, centred under BACK */
+  --A:2.3;--top:5.4em;--bot:1.4em;
+  --w:min(100cqw - 10em,(100cqh - var(--top) - var(--bot) - var(--n)*var(--L) - var(--E))*var(--A),70em);
+  width:var(--w);height:calc(var(--w)/var(--A) + var(--n)*var(--L) + var(--E));
+  top:max(var(--top),(100cqh - var(--w)/var(--A) - var(--n)*var(--L) - var(--E))/2 + 1.4em);
   transform-origin:50% calc(var(--cur)*var(--L) + 45%);}
+/* the drawer's own front lip: the folders stand in it, so the bottom one ends in the cabinet, not in a cut */
+.osLip{position:absolute;left:-.6em;right:-.6em;bottom:0;height:var(--E);z-index:30;pointer-events:none;
+  background:linear-gradient(#1a1822,#08080b);border-top:.22em solid var(--os-ink);
+  box-shadow:0 -.12em 0 var(--fc),0 -.6em 1em rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;}
+.osLip span{font-size:.8em;letter-spacing:.28em;color:var(--os-ink);background:var(--os-paper);padding:.15em .8em;
+  box-shadow:inset 0 0 0 .14em var(--os-ink),0 0 0 .14em #2a2733;text-shadow:none;}
 .osCard{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;left:0;right:0;top:0;display:block;
   height:calc(100% - (var(--n) - 1)*var(--L));
   --tx:calc(1% + var(--s)*33.5%);
@@ -244,21 +257,30 @@ body.apply #menuHint{display:none;}   /* menu keys that do nothing in apply mode
 .osCard .fBack::after{content:'';position:absolute;right:0;top:var(--L);bottom:0;width:1.1%;background:var(--fd);opacity:.85;}   /* the spine */
 .fTab{top:0;left:var(--tx);width:var(--tw);height:var(--L);display:flex;align-items:center;justify-content:center;gap:.5em;
   clip-path:polygon(0 0,100% 0,calc(100% + var(--sl)) 100%,calc(0px - var(--sl)) 100%);color:var(--os-ink);text-shadow:none;}
-.fTab b{font-family:var(--font-menu);font-weight:400;font-size:1.45em;line-height:1;letter-spacing:var(--track);white-space:nowrap;
+.fTab b{font-family:var(--font-menu);font-weight:400;font-size:min(1.45em,3.1cqw);line-height:1;letter-spacing:var(--track);white-space:nowrap;
   text-shadow:1px 0 0 rgba(255,255,255,.55);}
 .fTab i{font-style:normal;font-size:.85em;letter-spacing:.12em;opacity:.8;}
 .osCard:hover .fTab b,.osCard:focus-visible .fTab b{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.12em;}
 .osCard:focus-visible .fTab{outline:3px solid var(--os-paper);outline-offset:-5px;}
 .fIn{position:absolute;left:0;right:0;top:var(--L);bottom:var(--E);perspective:40em;}
-.osCard .fPage{left:2.5%;right:4%;top:.7em;bottom:0;background:#f4efe4 repeating-linear-gradient(90deg,transparent 0 .55em,rgba(5,6,8,.55) .55em .62em);
+.osCard .fPage{left:3%;right:9%;top:.6em;bottom:0;background:linear-gradient(90deg,transparent 2.6em,rgba(255,46,136,.7) 2.6em 2.72em,transparent 2.72em),
+    repeating-linear-gradient(transparent 0 .58em,rgba(27,63,208,.32) .58em .66em) 0 .3em/100% 100% no-repeat,#f4efe4;
+  box-shadow:inset 0 -.1em 0 rgba(5,6,8,.25),.16em 0 0 rgba(5,6,8,.35);
   transform-origin:50% 100%;transition:transform .42s cubic-bezier(.16,.84,.24,1);}
-.osCard .fPage.p2{left:6%;right:2%;top:1.2em;background:#e3ddd0 repeating-linear-gradient(90deg,transparent 0 .7em,rgba(5,6,8,.45) .7em .76em);}
+.osCard .fPage.p2{left:auto;right:3%;width:38%;top:1.1em;background:#e3ddd0;
+  box-shadow:inset 0 0 0 .5em #e3ddd0,inset 0 0 0 .62em rgba(5,6,8,.3);}   /* a print in a white border, behind the sheet */
 .osCard:not(.on) .fPage{transform:translateY(1.8em);}   /* a closed folder's strip is clean colour (the reference); */
 .osCard.on .fPage.p1{transform:translateY(-.5em) rotate(-.6deg);}   /* pulled out, the papers ride up out of it */
 .osCard.on .fPage.p2{transform:translateY(-.25em) rotate(.4deg);}
-.osCard .fFront{left:0;right:0;top:2.2em;bottom:0;transform-origin:50% 100%;transition:transform .24s cubic-bezier(.2,.9,.3,1.2);
-  box-shadow:inset 0 .25em 0 rgba(255,255,255,.35);display:flex;align-items:flex-end;justify-content:space-between;gap:1em;padding:1.4em 1.6em;}
-.osCard .osLabel{align-self:flex-start;}
+.osCard .fFront{left:0;right:0;top:2.1em;bottom:0;transform-origin:50% 100%;transition:transform .24s cubic-bezier(.2,.9,.3,1.2);
+  box-shadow:inset 0 .25em 0 rgba(255,255,255,.35);display:flex;align-items:flex-end;justify-content:space-between;gap:1em;padding:1.4em 1.6em;
+  overflow:hidden;}
+.osCard .osLabel{align-self:flex-start;position:relative;z-index:1;}
+/* the file's number, huge and outlined across the front: something to look at besides the colour */
+.fNum{position:absolute;right:.15em;top:.12em;font-family:var(--font-menu);font-size:min(9em,100cqw/var(--A)*.72);line-height:1;letter-spacing:var(--track);
+  color:transparent;-webkit-text-stroke:.03em rgba(5,6,8,.4);text-shadow:none;pointer-events:none;transform:rotate(-4deg);}
+.fMeta{position:relative;z-index:1;}
+.fMeta b,.fMeta span{white-space:nowrap;}
 .fMeta{display:flex;flex-direction:column;align-items:flex-end;gap:.35em;text-align:right;color:var(--os-ink);text-shadow:none;}
 .fMeta b{font-weight:400;font-size:1.15em;letter-spacing:.14em;background:var(--os-ink);color:var(--os-paper);padding:.15em .5em;}
 .fMeta span{font-size:1em;letter-spacing:.16em;background:var(--os-paper);padding:.1em .5em;}
@@ -266,7 +288,7 @@ body.apply #menuHint{display:none;}   /* menu keys that do nothing in apply mode
 @media (prefers-reduced-motion:reduce){.osCard,.osCard .fPage{transition:none;}}
 .osLabel{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:6em;padding:.45em .7em .3em;
   background:var(--os-ink);border:2px solid var(--fc);box-shadow:.25em .25em 0 var(--fc);transform:rotate(-3deg);text-shadow:none;}
-.osLabel b{font-family:var(--font-menu);font-weight:400;font-size:2.2em;line-height:1;letter-spacing:var(--track);color:var(--fc);
+.osLabel b{font-family:var(--font-menu);font-weight:400;font-size:min(2.2em,5cqw);line-height:1;letter-spacing:var(--track);color:var(--fc);
   text-shadow:.05em 0 0 #ff2e88,-.05em 0 0 #00f0d8;}
 .osLabel span{font-size:.95em;letter-spacing:.2em;color:var(--os-paper);}
 .osArrow{all:unset;cursor:pointer;position:absolute;top:50%;z-index:3;transform:translateY(-50%);
@@ -447,9 +469,10 @@ body.apply #menuHint{display:none;}   /* menu keys that do nothing in apply mode
   .osSearch input{width:6em;}
   .osArrow{font-size:1.5em;}.osArrow.l{left:.25em;}.osArrow.r{right:.25em;}
   /* two tab slots, not three: a long name needs half the width on an upright phone */
-  .osDrawer{left:3.2em;right:3.2em;top:5.2em;--tw:47%;--L:2.5em;}   /* clear of BACK */
+  .osDrawer{--top:5em;--A:1.2;--tw:47%;--L:2.5em;--w:min(100cqw - 6.4em,(100cqh - var(--top) - var(--bot) - var(--n)*var(--L) - var(--E))*var(--A));}   /* clear of BACK */
   .osCard{--tx:calc(var(--s2)*53%);}
-  .fTab b{font-size:1.2em;}
+  .fTab b{font-size:min(1.2em,5.2cqw);}
+  .osLabel b{font-size:min(2.2em,8.5cqw);}
   .osCard .fFront{flex-direction:column;align-items:flex-start;padding:1em;}
   .fMeta{align-items:flex-start;text-align:left;}
   .osGridV{padding:5em 1.2em 1.4em;}
@@ -1400,6 +1423,14 @@ html.cuOn,html.cuOn *{cursor:none!important;}
 /* A PHONE HELD SIDEWAYS (2026-11-14): short and wide, so it wears the desktop layout (see upright()), with the pieces
    that have a minimum size let go smaller. Nothing here applies to a laptop: 480px is shorter than any of them. */
 @media (orientation:landscape) and (max-height:480px){
+  /* JATIN OS on a sideways phone: the drawer rides up beside BACK, slimmer tabs, a wider folder, smaller front type */
+  .osDrawer{--top:3.4em;--bot:.5em;--L:1.9em;--E:1.4em;--A:2.7;--w:min(100cqw - 7em,(100cqh - var(--top) - var(--bot) - var(--n)*var(--L) - var(--E))*var(--A));}
+  .osCard .fFront{top:1.4em;padding:.5em .9em;}
+  .osCard .fPage{top:.35em;}.osCard .fPage.p2{top:.7em;}
+  .osCard .osLabel{font-size:.62em;}
+  .fMeta{font-size:.72em;}
+  .fTab i{display:none;}
+  .osLip span{font-size:.62em;}
   #logoSub{display:none;}                                        /* the role line sat under the top plate */
   .section{--headFs:clamp(1.9rem,12.5vh,3rem);--headTop:calc(var(--backTop) + 38px);}
   .cgBubble{top:40vh;width:38vw;padding:.7em 1.2em .8em 1.1em;}
@@ -3795,7 +3826,7 @@ void main(){
     sx.fillStyle=PH;sx.fillText('JATIN',xw,104);sx.fillStyle='#ff2e88';sx.fillText('SPACE',xw+a,104);
     sx.fillStyle='#e8ff00';sx.fillRect(48,88,32,32);sx.fillStyle='#ff2e88';sx.fillRect(86,88,32,32);
     sx.fillStyle='#9b968c';sx.fillRect(0,140,SW,40);sx.fillStyle=INK;sx.fillRect(0,180,SW,4);
-    sx.font=VT(28);sx.fillText('FLUX  |  OUTSTATION',56,161);
+    sx.font=VT(28);sx.fillText('FLUX  |  OUTSTATION  |  3D',56,161);
     sx.fillStyle='#bdb9ad';sx.fillRect(0,662,SW,40);sx.fillStyle=INK;sx.fillRect(0,658,SW,4);
     sx.textAlign='center';sx.font=VT(24);sx.fillText(TOUCH.matches?'[ HOW TO USE ]  tap the computer to switch it on':'[ HOW TO USE ]  click the computer · or press enter',CX,683);
     /* the stage between: dark, with the dot grid */
@@ -4175,7 +4206,10 @@ void main(){
     {id:'flux',name:'FLUX',tag:'MAGAZINE',ramp:['#ffd9ec','#ff2e88','#7a12b0'],
       tabs:[{name:'PHOTOS',sets:['flux-01','flux-02','flux-03']},{name:'EDITS',sets:['flux-edits']}]},
     {id:'btn',name:'BTN',tag:'STUDIO',ramp:['#fbffd0','#e8ff00','#39a83a'],tabs:[{name:'PHOTOS',sets:[]}],off:true},
-    {id:'outstation',name:'OUTSTATION',tag:'FIELD WORK',ramp:['#d9fffa','#00f0d8','#1b3fd0'],tabs:[{name:'PHOTOS',sets:['outstation']},{name:'EDITS',sets:['outstation-edits']}]}].filter(f=>!f.off);
+    {id:'outstation',name:'OUTSTATION',tag:'FIELD WORK',ramp:['#d9fffa','#00f0d8','#1b3fd0'],tabs:[{name:'PHOTOS',sets:['outstation']},{name:'EDITS',sets:['outstation-edits']}]},
+    /* his ask, 2026-12-03: a third folder for his 3D animations. Empty until he sends renders: add a '3d' set to
+       docs/tools/videos.mjs SETS and list it in this tab */
+    {id:'3d',name:'3D',tag:'ANIMATIONS',ramp:['#fbffd0','#e8ff00','#1f8a3a'],tabs:[{name:'RENDERS',sets:[]}]}].filter(f=>!f.off);
   /* a folder opens straight onto its photos (his call, Oct 30: no sub-folders).
      tabs: each one runs its photo sets together as one grid, in order; the
      tab bar shows only when a folder has more than one. Photos live in
@@ -4218,8 +4252,8 @@ void main(){
       <span class="fBack"></span>
       <span class="fTab"><i>${pad2(j+1)}</i><b>${f.name}</b></span>
       <span class="fIn"><span class="fPage p1"></span><span class="fPage p2"></span>
-        <span class="fFront"><span class="osLabel"><b>${f.name}</b><span>${f.tag}</span></span>
-          <span class="fMeta"><b>${tally(f)||'EMPTY'}</b><span class="fGo"></span></span></span></span></button>`;
+        <span class="fFront"><i class="fNum" aria-hidden="true">${pad2(j+1)}</i><span class="osLabel"><b>${f.name}</b><span>${f.tag}</span></span>
+          <span class="fMeta"><b>${tally(f)||'COMING SOON'}</b><span class="fGo"></span></span></span></span></button>`;
   let texAt='';
   function paintTex(){
     const d=os&&os.querySelector('.osDrawer'),c=d&&d.querySelector('.osCard');if(!c||!c.offsetWidth)return;
@@ -4244,7 +4278,7 @@ void main(){
         <span class="osPlate back off"><button class="osBack" aria-label="Back one level" disabled><i>◀</i><span>BACK</span></button></span>
         <div class="osTabs" role="tablist" hidden></div>
         <button class="osArrow l" aria-label="Previous folder">◀</button><button class="osArrow r" aria-label="Next folder">▶</button>
-        <div class="osDrawer" role="group" aria-label="Folders" style="--n:${FOLDERS.length}">${FOLDERS.map(cardHTML).join('')}</div>
+        <div class="osDrawer" role="group" aria-label="Folders" style="--n:${FOLDERS.length}">${FOLDERS.map(cardHTML).join('')}<i class="osLip" aria-hidden="true"><span>JATINSPACE · ${pad2(FOLDERS.length)} FOLDERS</span></i></div>
         <div class="osGridV" hidden><div class="osGrid"></div></div>
         <div class="osView" hidden role="group" aria-label="Photo viewer">
           <button class="osArrow l" aria-label="Previous photo">◀</button>
@@ -4339,6 +4373,7 @@ void main(){
     :isVid()?(T?'tap the picture for controls · ◀ ▶ previous / next edit · '+B+' closes it':'space plays / pauses · ◀ ▶ previous / next edit · esc or '+B+' closes it')
     :view==='viewer'?(T?'swipe for next · pinch or double-tap to zoom · swipe down or '+B+' to close'
       :'◀ ▶ previous / next · scroll or double-click to zoom · drag to move · esc or '+B+' to close')
+    :none&&!tabs?(T?B+' goes back':'esc or '+B+' goes back')
     :none?(T?'tap PHOTOS to go back to the work · '+B+' goes back':'key 1 or click PHOTOS for the work · esc or '+B+' goes back')
     :T?(tabs?'tap a tab to switch · tap '+thing+' to '+verb+' · '+B+' goes back':'tap '+thing+' to '+verb+' · '+B+' goes back')
       :(tabs?'keys 1 · 2 or click to switch tabs · ':'')+'arrows move · enter or click to '+verb+' · esc or '+B+' goes back';}

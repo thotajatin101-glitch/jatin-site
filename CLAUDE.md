@@ -1016,8 +1016,17 @@ into tweens.
       folders (stills in that concept's `before/`):
       - Every live folder is a full-width card (`.osCard` in `.osDrawer`), stacked one tab (`--L`) apart, tabs on
         three staggered slots (two on an upright phone) so every name reads. Each keeps the folder look: dithered
-        back + tab, spine, two ruled papers, the front flap with the label sticker and what's inside
-        (`40 PHOTOS · 7 EDITS`). The last folder's front peeks `--E` under its tab.
+        back + tab, spine, a lined sheet and a bordered print behind, the front flap with the label sticker, its
+        number huge in outline, and what's inside (`40 PHOTOS · 7 EDITS`, or COMING SOON).
+      - **A folder has a real shape** (round 2, his note: "design and proportions are kind of flawed and weird"; it
+        stretched to whatever the screen was, a letterbox slab on desktop and a poster on a tall window). The pulled
+        front is `--A` wide to 1 tall (2.3 desktop, 1.2 upright phone, 2.7 sideways); the drawer's width is the room
+        beside the arrows, or what the height allows, or 70em, and it's centred under BACK (container units on
+        `.osStage`). Type in tabs and stickers scales with the drawer (`cqw`), so a long name like OUTSTATION fits.
+        The folders stand in a drawer **lip** (`.osLip`, `--E` tall), so the bottom one ends in the cabinet, not in
+        a cut. Papers are ruled horizontally: vertical rules read as a piano keyboard.
+      - Folders: FLUX, OUTSTATION, **3D** (ANIMATIONS, acid ramp, his ask 2026-12-03; one RENDERS tab, empty until
+        he sends renders: add a set via `videos.mjs` and list it in the tab). BTN is still `off`.
       - The current folder is pulled open: the cards under it slide down. **One `--cur` on the drawer drives it**;
         each card is `translateY(j·L + clamp(0,j−cur,1)·(100% − L − E))`, .42s `cubic-bezier(.16,.84,.24,1)`: the
         reference's fast attack and long settle, no overshoot. Only transform moves. A closed folder's papers drop
@@ -1057,7 +1066,7 @@ into tweens.
       shows only when a folder has 2+ tabs; 1 / 2 switch on keyboards. The
       Magazine 01/02/03 covers are gone (stills `2026-10-30-os-covers-before-tabs`).
       BTN is switched off (`off:true` in `FOLDERS`, his call Oct 30) until he
-      has material; the CRT intro's nav row lists only FLUX | OUTSTATION.
+      has material; the CRT intro's nav row lists FLUX | OUTSTATION | 3D.
       Colours swapped by his call: FLUX is the pink ramp, OUTSTATION the cyan
       (the monitor's FLUX side sticker stays cyan).
     - Files are `site/work/<set>/NN.jpg` (2000px), `NN-t.jpg` (640w thumb)
