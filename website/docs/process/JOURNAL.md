@@ -13,6 +13,21 @@ by piece and marked "Oct 2026".
 
 
 
+
+## 2026-12-04 — FLUX in front, and the lag under the OS
+
+His note: *"keep flux in the front and 3d in back and the it's pretty laggy especially when trying to scroll through or
+swithcing."*
+
+FLUX now sits at the front of the drawer and 3D at the back. The lag had three sources. The first was hidden: with JATIN OS
+filling the screen, the whole PROJECTS world underneath kept drawing every frame. That meant the depth grid, the streaks
+and the wedge, none of it visible. It now goes to sleep while the OS covers it, and wakes before the OS shrinks back onto
+the glass. Measured on a browse, the main thread's frame work dropped from 107 to 31 ms a second and the GPU's from 71
+to 17. The other two you could feel. The wheel locked for 420ms, so a trackpad flick landed late extra steps; now it
+moves by distance and ignores the momentum tail. And pointing pulled whatever folder slid under a still cursor, so the
+drawer chased itself; now a folder is pulled only by a cursor that moved onto it and rested a beat.
+Stills in `docs/concepts/2026-12-03-os-folder-row/round3/`.
+
 ## 2026-12-03 (later) — a folder is a folder
 His note on round 1, with two screenshots: "design and proportions are kind of flawed and weird … and a 3rd folder for
 3d animations." The folder had been stretched to whatever the screen was: a letterbox slab on his desktop, a tall poster

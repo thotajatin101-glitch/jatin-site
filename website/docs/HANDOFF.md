@@ -4,6 +4,17 @@ Newest on top. Each entry: date · did · in flight · next · watch out.
 
 ---
 
+## 2026-12-04 · JATIN OS drawer round 3: FLUX in front, lag fixed
+- **Did:** his note ("keep flux in the front and 3d in back … pretty laggy … scroll through or switching"). Stack order
+  reversed by place (`--j = n−1−j` + `z-index`), data order untouched. The world under the full-screen OS now sleeps
+  (`#sec-projects.covered`, DepthFX skip, DitherFX keeps only `.pcOS` shapes): browse rAF work 107 → 31 ms/s, GPU
+  71 → 17 ms/s. Wheel steps by distance with the momentum tail ignored; pointing needs a moved pointer + 60ms rest.
+  New dev tool `tests/browsers/osperf.mjs`.
+- **In flight:** nothing. Not deployed.
+- **Next:** his notes; 3D renders when he sends them.
+- **Watch out:** `covered` must come off before anything shows the section again (it is removed in `full(false)` and
+  `hideOS`). A new path that leaves the OS without those would leave PROJECTS blank.
+
 ## 2026-12-03 (later) · JATIN OS drawer round 2: real folder shape + a 3D folder
 - **Did:** his note on round 1 ("design and proportions are kind of flawed and weird … and a 3rd folder for 3d
   animations"). The folder had stretched to the screen; now the pulled front has a fixed shape (`--A` 2.3 desktop,

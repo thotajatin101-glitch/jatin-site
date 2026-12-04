@@ -85,7 +85,34 @@ Built:
 Stills `round2/`: 1–3 desktop with FLUX / OUTSTATION / 3D pulled, 4 inside 3D, 5 the tall window from his note,
 6 a short laptop, 7 phone, 8 phone sideways.
 
-**Waiting on his notes.** Open question for him: the 3D folder's name (3D · ANIMATIONS) and its tab name (RENDERS).
+Open question for him: the 3D folder's name (3D · ANIMATIONS) and its tab name (RENDERS).
+
+## Round 3 (built, 2026-12-04)
+
+His note:
+
+> "Ok first keep flux in the front and 3d in back and the it's pretty laggy especially when trying to scroll through or
+> swithcing and stuff so fix"
+
+- **Order:** FLUX is the folder at the front of the drawer (bottom of the stack, drawn over the rest, pulled at the
+  start); OUTSTATION behind it; 3D at the back (top). Numbers, the nav row and Tab order still run FLUX 01 → 3D 03.
+  Each card's place in the stack is `--j = n−1−j`, painted front-most by `z-index`.
+- **Lag, measured** (`node tests/browsers/osperf.mjs [w h] [label] [cpuSlowdown]`, real GPU, 2× pixels): with the OS
+  filling the page, the PROJECTS world under it kept drawing every frame (depth grid, streaks, the living wedge, the
+  section's dithered shapes), unseen. Browse cost, before → after:
+  - main thread in rAF: 107 → 31 ms per second (DepthFX's loop 92 → 12);
+  - GPU: 71 → 17 ms per second.
+  The fix: once the OS has grown to full screen, `#sec-projects.covered` hides everything under it (off the
+  compositor), DepthFX skips the world and only ticks the OS's own dithered plates. `covered` comes off BEFORE the OS
+  shrinks back onto the glass, so the exit has its world round it.
+- **Scrolling:** the wheel used to lock for 420ms after its first tick, so a trackpad flick landed one or two late steps
+  after you'd stopped. Now it steps by distance (60px = one folder, so a mouse notch is one), at most one step per
+  170ms on a long scroll, and the momentum tail after a flick is ignored.
+- **Pointing:** a folder used to be pulled the moment the pointer entered it, so as folders slid under a still pointer
+  the next one got pulled and the drawer chased itself. Now it takes a pointer that MOVED onto a folder and rests 60ms.
+
+Stills `round3/desk/` and `round3/phone/` (the osstage walk: rest, pointed pull, key browse frame strips, opening,
+inside, surfaced, 3D pulled, inside 3D).
 
 ## Ideas held back (his call)
 

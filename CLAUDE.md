@@ -1025,12 +1025,20 @@ into tweens.
         `.osStage`). Type in tabs and stickers scales with the drawer (`cqw`), so a long name like OUTSTATION fits.
         The folders stand in a drawer **lip** (`.osLip`, `--E` tall), so the bottom one ends in the cabinet, not in
         a cut. Papers are ruled horizontally: vertical rules read as a piano keyboard.
+      - **FLUX is the front folder, 3D the back one** (his call, 2026-12-04): place in the stack `--j = n−1−j`, front-most
+        by `z-index`; numbers, nav and Tab order still run FLUX → 3D.
       - Folders: FLUX, OUTSTATION, **3D** (ANIMATIONS, acid ramp, his ask 2026-12-03; one RENDERS tab, empty until
         he sends renders: add a set via `videos.mjs` and list it in the tab). BTN is still `off`.
       - The current folder is pulled open: the cards under it slide down. **One `--cur` on the drawer drives it**;
         each card is `translateY(j·L + clamp(0,j−cur,1)·(100% − L − E))`, .42s `cubic-bezier(.16,.84,.24,1)`: the
         reference's fast attack and long settle, no overshoot. Only transform moves. A closed folder's papers drop
         behind its front (clean colour strip); the pulled one's ride up.
+      - **Nothing draws under the full-screen OS** (his note, 2026-12-04: "pretty laggy … scroll through or switching"):
+        `#sec-projects.covered` takes the world under it off the compositor and DepthFX skips it (only the OS's own
+        plates dither); it comes off BEFORE the shrink back to the glass. `node website/tests/browsers/osperf.mjs [w h]
+        [label] [cpuSlowdown]` prints a browse's frame times and costs; run it after any OS change.
+      - Wheel steps by distance (60px a folder, ≤1 per 170ms, momentum tail ignored); pointing pulls only on a pointer
+        that moved onto a folder and rested 60ms (folders sliding under a still pointer used to chain-pull).
       - Browse: pointing at a folder (mouse) pulls it, plus ◀ ▶ at the sides, ← → ↑ ↓, wheel, swipe either way, Tab,
         the nav row, search. A finger taps to pull, taps again to open; keyboard focus pulls only on
         `:focus-visible`. Textures are painted at the card's real size (`paintTex`, ResizeObserver).

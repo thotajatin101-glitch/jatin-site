@@ -182,6 +182,7 @@ button{cursor:pointer;}
 #sec-projects.osOpen .backBtn{display:none;}
 body.apply #menuHint{display:none;}   /* menu keys that do nothing in apply mode */
 #sec-projects.osOpen{overflow:hidden;}
+#sec-projects.covered>:not(.pcOS),#sec-projects.covered::before,#sec-projects.covered::after{visibility:hidden;}   /* under the full-screen OS: off the compositor */
 /* ---- the chrome he kept ---- */
 .osTop{display:flex;justify-content:space-between;padding:.1em .9em;font-size:.95em;
   background:var(--os-acc);color:var(--os-ink);text-shadow:none;border-bottom:2px solid var(--os-ink);}
@@ -4247,7 +4248,7 @@ void main(){
   /* one folder in the drawer: edge layers, back with its tab, two papers, the front with its sticker.
      Textures are painted by paintTex() at the card's real size (~3px dither cells, like the site) */
   const tally=f=>f.tabs.map(t=>{const n=t.sets.reduce((a,x)=>a+media(x).length,0);return n?n+' '+(n===1?t.name.replace(/S$/,''):t.name):'';}).filter(Boolean).join(' · ');
-  const cardHTML=(f,j)=>`<button class="osCard" style="--j:${j};--s:${j%3};--s2:${j%2}" data-i="${j}" aria-label="${f.name} ${f.tag.toLowerCase()}: ${tally(f).toLowerCase()}">
+  const cardHTML=(f,j,a)=>`<button class="osCard" style="--j:${a.length-1-j};z-index:${a.length-j};--s:${j%3};--s2:${j%2}" data-i="${j}" aria-label="${f.name} ${f.tag.toLowerCase()}: ${tally(f).toLowerCase()}">
       <i class="fRim k"></i><i class="fRim r"></i><i class="fRim c"></i>
       <span class="fBack"></span>
       <span class="fTab"><i>${pad2(j+1)}</i><b>${f.name}</b></span>
@@ -4331,9 +4332,12 @@ void main(){
     shotEl.addEventListener('pointerup',lift);shotEl.addEventListener('pointercancel',lift);
     /* the drawer: a mouse resting on a folder pulls it open (the reference's browse); a click on the open one
        opens it. On a finger the first tap pulls it, the next opens. A drag of 50px+ either way browses */
-    const dr=os.querySelector('.osDrawer');let dx0=null,dragged=false;
+    const dr=os.querySelector('.osDrawer');let dx0=null,dragged=false,aimT=0,aimJ=-1,aimXY=[];
+    dr.addEventListener('pointerleave',()=>{clearTimeout(aimT);aimJ=-1;});
     dr.querySelectorAll('.osCard').forEach(c=>{const j=+c.dataset.i;
-      c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&view==='stage'&&!e.buttons)select(j);});
+      c.addEventListener('pointermove',e=>{const same=e.clientX===aimXY[0]&&e.clientY===aimXY[1];aimXY=[e.clientX,e.clientY];
+        if(e.pointerType!=='mouse'||view!=='stage'||e.buttons||j===cur||same)return;   /* same spot = the folders slid under a still pointer */
+        clearTimeout(aimT);aimJ=j;aimT=setTimeout(()=>{if(aimJ===j&&view==='stage'&&c.matches(':hover'))select(j);},60);});
       c.addEventListener('focus',()=>{if(view==='stage'&&j!==cur&&c.matches(':focus-visible'))select(j);});   /* keyboard focus only: a tap focuses too, and must not open on the first tap */
       c.addEventListener('click',()=>{if(dragged||view!=='stage')return;if(j!==cur){select(j);return;}openFolder();});});
     dr.addEventListener('pointerdown',e=>{dx0=[e.clientX,e.clientY];dragged=false;});
@@ -4358,10 +4362,14 @@ void main(){
       q.blur();q.value='';find();if(view==='viewer')closeView();
       if(view==='grid')back(()=>goTo(i,true));else if(view==='stage')goTo(i,true);});
     /* wheel + swipe browse the stage */
-    let wheelT=0;
-    os.querySelector('.osStage').addEventListener('wheel',e=>{if(view!=='stage')return;const now=performance.now();
-      if(now-wheelT<420)return;const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(Math.abs(d)<8)return;
-      wheelT=now;e.preventDefault();swap(d>0?1:-1);},{passive:false});
+    let wheelT=0,wAcc=0,wLast=0,wPeak=0;
+    os.querySelector('.osStage').addEventListener('wheel',e=>{if(view!=='stage')return;e.preventDefault();const now=performance.now();
+      let d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;d*=e.deltaMode===1?33:e.deltaMode===2?400:1;
+      if(now-wLast>220||Math.sign(d)!==Math.sign(wAcc)){wAcc=0;wPeak=0;}   /* a new gesture */
+      const fading=Math.abs(d)<wPeak*.6;wPeak=Math.max(wPeak*.9,Math.abs(d));wLast=now;
+      if(fading&&now-wheelT<600)return;                    /* momentum after a step: not a new ask */
+      wAcc+=d;if(Math.abs(wAcc)<60||now-wheelT<170)return;
+      wheelT=now;const dir=wAcc>0?1:-1;wAcc=0;swap(dir);},{passive:false});
     select(0);paintTex();
   }
   function setHow(){const k=os.querySelector('.osBack');k.disabled=view==='busy';k.parentNode.classList.toggle('off',k.disabled);setPath();
@@ -4383,7 +4391,7 @@ void main(){
     cur=(i+FOLDERS.length)%FOLDERS.length;
     const f=FOLDERS[cur],st=os.querySelector('.osStage');
     st.style.setProperty('--fc',f.ramp[1]);st.style.setProperty('--fd',f.ramp[2]);
-    os.querySelector('.osDrawer').style.setProperty('--cur',cur);
+    os.querySelector('.osDrawer').style.setProperty('--cur',FOLDERS.length-1-cur);   /* --cur is a place in the stack: FLUX sits in front (his call, 2026-12-04) */
     os.querySelectorAll('.osCard').forEach((c,j)=>{c.classList.toggle('on',j===cur);c.setAttribute('aria-current',j===cur);
       c.querySelector('.fGo').textContent=TOUCH.matches?'▸ TAP TO OPEN':'▸ CLICK TO OPEN';});
     os.querySelectorAll('.osNav [data-go]').forEach((a,j)=>a.classList.toggle('on',j===cur));
@@ -4589,13 +4597,17 @@ void main(){
      transform from the old box to the new — compositor only */
   function full(on){
     if(!os||os.classList.contains('full')===on)return;
+    /* PERF (his note, 2026-12-04: "pretty laggy … scroll through or switching"): once the OS fills the page, the
+       PROJECTS world under it (depth grid, streaks, wedge, the computer's canvases) stops drawing and leaves the
+       compositor. It comes back BEFORE the OS shrinks onto the glass, so the shrink has its world round it */
+    if(on)later(()=>{if(os.classList.contains('full'))host.classList.add('covered');},320);else host.classList.remove('covered');
     const a=os.getBoundingClientRect();os.classList.toggle('full',on);const b=os.getBoundingClientRect();
     if(reduce||!os.animate||!a.width||!b.width||!b.height)return;   /* QA: Back mid-dolly measured a hidden box: scale(NaN) */
     os.animate([{transformOrigin:'0 0',transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`},
       {transformOrigin:'0 0',transform:'none'}],{duration:on?300:220,easing:on?'cubic-bezier(.2,.9,.25,1)':'cubic-bezier(.5,0,.75,0)'});
   }
   function hideOS(now){
-    if(!os)return;clearInterval(clock);host.classList.remove('osOpen');
+    if(!os)return;clearInterval(clock);host.classList.remove('osOpen','covered');
     const reset=()=>{os.hidden=true;os.classList.remove('on','off','full','viewing','inside');
       os.querySelector('.osView').hidden=true;os.querySelector('.osGridV').inert=false;stopVid();gtab=0;os.querySelector('.osTabs').hidden=true;
       const st=os.querySelector('.osStage');st.classList.remove('opening','diving','inside','surfacing');
@@ -4738,9 +4750,11 @@ const DitherFX=(()=>{
     if(accRGB)acc=accRGB;
     if(force||now-listAt>250){listAt=now;
       const covered=!!document.querySelector('.section.active');   /* menu sits under the open section */
+      const osUp=!!document.querySelector('.section.covered');
       list=[];document.querySelectorAll(SEL).forEach(el=>{
         if(!el.getClientRects().length)return;            /* off screen / display:none */
         if(covered&&!el.closest('.section'))return;
+        if(osUp&&!el.closest('.pcOS'))return;            /* JATIN OS fills the page: only its own plates show */
         list.push(attach(el));});
       list.forEach(r=>{if(r.at==null)r.at=-1e9;});}
     const due=list.filter(r=>force||now-r.at>=every).sort((a,b)=>a.at-b.at);
@@ -4948,6 +4962,7 @@ const DepthFX=(()=>{
   }
 
   function draw(now){
+    if(host!==document.body&&host.classList.contains('covered')){last=now;DitherFX.tick(now,acc);return;}   /* hidden under JATIN OS: only the OS's own plates move */
     const dt=Math.min(64,now-last);last=now;
     const k=1-Math.pow(.0016,dt/1000);                 /* frame-rate independent easing */
     vp.x=ease(vp.x,vpT.x,k*1.4);vp.y=ease(vp.y,vpT.y,k*1.4);
