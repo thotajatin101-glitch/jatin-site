@@ -4,6 +4,19 @@ Newest on top. Each entry: date · did · in flight · next · watch out.
 
 ---
 
+## 2026-12-16 · Adaptive to hardware and connection (the gaming-laptop pass)
+- **Did:** research + fixes for "worse on a gaming laptop than on a Mac" (write-up `docs/process/perf/2026-12-16-gaming-laptop.md`).
+  `Q` measures the screen rate (snapped), paces heavy loops with `Q.due(key,now)` (≤120fps, whole refreshes), and
+  drops 120→60 before sharpness. Gated: IntroFX opening, DepthFX, MonitorFX, SkillFX, CamFX, AboutFX fan, ChainFX
+  scroll/run, TransFX. MonitorFX cursor follow on real time. `GLA()` asks for the fast GPU. `Warm.times` records model
+  build ms. `Net`: own-file throughput; edits get `NN-lite.mp4` (720p, `videos.mjs --lite`), chosen only on clear
+  evidence or swapped in on a stall; photos prefetch ±2 + close-up on fast lines. `?fps` panel. New `tests/hz.mjs`.
+- **In flight:** nothing. Not deployed.
+- **Next:** his friend opens `?fps` on the ASUS (plugged in) and sends a photo. If "build" shows seconds, move the
+  four model shaders to WebGL2 with uniform loop counts (can't be verified from a Mac).
+- **Watch out:** a new heavy loop must ask `Q.due` before drawing and keep its motion on real time. Never let
+  Chrome's `downlink` alone pick the light edit.
+
 ## 2026-12-04 · JATIN OS drawer round 3: FLUX in front, lag fixed
 - **Did:** his note ("keep flux in the front and 3d in back … pretty laggy … scroll through or switching"). Stack order
   reversed by place (`--j = n−1−j` + `z-index`), data order untouched. The world under the full-screen OS now sleeps

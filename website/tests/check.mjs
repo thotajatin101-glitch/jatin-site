@@ -126,7 +126,7 @@ else {
   }
   const sets = fs.existsSync(path.join(SITE, 'work')) ? fs.readdirSync(path.join(SITE, 'work')).filter((d) => !d.startsWith('.')) : [];
   // edits: VIDEOS block → NN.mp4 (H.264 in an MP4, moov before mdat so it
-  // plays while loading, under GitHub's 100MB file cap) + NN.jpg / NN-t.jpg posters
+  // plays while loading, under GitHub's 100MB file cap), NN-lite.mp4 (720p, slow lines) + NN.jpg / NN-t.jpg posters
   const vblock = html.match(/const VIDEOS=(\{[\s\S]*?\});/);
   const VIDEOS = vblock ? new Function(`return ${vblock[1]}`)() : {};
   const mp4s = [];
@@ -135,7 +135,7 @@ else {
     let weight = 0;
     list.forEach(([w, h, dur, title], i) => {
       const n = String(i + 1).padStart(2, '0');
-      for (const name of [`${n}.mp4`, `${n}.jpg`, `${n}-t.jpg`]) {
+      for (const name of [`${n}.mp4`, `${n}-lite.mp4`, `${n}.jpg`, `${n}-t.jpg`]) {   // -lite: the slow-connection copy (videos.mjs --lite)
         const rel = `work/${set}/${name}`;mine.push(name);
         if (!names.includes(name)) { bad(`${rel} missing (or wrong case)`); continue; }
         const buf = fs.readFileSync(path.join(dir, name));weight += buf.length;

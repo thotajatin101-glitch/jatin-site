@@ -14,6 +14,21 @@ by piece and marked "Oct 2026".
 
 
 
+
+## 2026-12-16 — the gaming laptop that ran it worse than a Mac
+
+His note: his friend's ASUS gaming laptop with an OLED screen ran the site worse than his Mac. His ask: dig into
+it, fix it, and *"dont compromise on the quality … make adaptive to the hardware and the internet connection."*
+
+The research named three causes. Chrome on Windows leaves web pages on the laptop's weaker built-in graphics. A fast
+gaming screen makes every animation loop run two to four times as often. And Windows builds 3D shaders with a compiler
+that can freeze on long loops. Measured here with the frame limit off, the heavy canvases redrew 300 to 700 times a
+second. Now they all share one beat, at most 120 a second, which is what his own Mac's screen shows. When a machine
+can't hold the beat, the rate drops to 60 before any sharpness is lost. The connection side: the edits got a light 720p
+copy that plays only on a clearly slow line or when the full one stalls (it swaps at the same moment). Photos load
+further ahead on a fast line. And `?fps` shows what any machine is really doing, so his friend can photograph it.
+Full write-up: `docs/process/perf/2026-12-16-gaming-laptop.md`.
+
 ## 2026-12-04 — FLUX in front, and the lag under the OS
 
 His note: *"keep flux in the front and 3d in back and the it's pretty laggy especially when trying to scroll through or

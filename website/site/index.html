@@ -1672,8 +1672,11 @@ function upright(){return UPR==null?(UPR=innerWidth<=760&&innerHeight>=innerWidt
    laptop, plus the driver's own compile on the first draw. Now, while the menu sits idle, each one is compiled in the
    background (KHR_parallel_shader_compile: the page never waits on it), then built and drawn once at 1px so the first
    real frame is already paid for. If he opens a page before its warm-up is done, it builds on the spot as before. */
+/* the 3D models ask for the fast GPU. Safari and Firefox on a two-GPU machine honour it; Chrome on Windows (2026) still
+   ignores it and stays on the integrated one, which is why Q paces and scales; the ?fps readout shows which GPU won */
+const GLA=a=>Object.assign({powerPreference:'high-performance'},a);
 const Warm=(()=>{
-  const pre=new WeakMap();
+  const pre=new WeakMap(),times={};
   /* the program a module would build, compiled without asking for the result (asking is what blocks) */
   function begin(gl,VS,FS){
     const mk=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o;};
@@ -1683,9 +1686,10 @@ const Warm=(()=>{
   function take(gl){const pr=pre.get(gl);if(!pr)return null;pre.delete(gl);return gl.getProgramParameter(pr,gl.LINK_STATUS)?pr:null;}
   /* run(canvas, attrs, VS, FS, then): `then` is called once the program is linked (or at once without the extension) */
   function run(c,attrs,VS,FS,then){
-    try{const gl=c&&c.getContext('webgl',attrs);if(!gl)return;
+    try{const gl=c&&c.getContext('webgl',GLA(attrs));if(!gl)return;
       const ext=gl.getExtension('KHR_parallel_shader_compile'),pr=begin(gl,VS,FS),t0=performance.now();
       const poll=()=>{if(ext&&!gl.getProgramParameter(pr,ext.COMPLETION_STATUS_KHR)&&performance.now()-t0<8000)return setTimeout(poll,60);
+        times[String(c.className).split(' ')[0]||'gl']=Math.round(performance.now()-t0);   /* how long this GPU took to build the model (?fps shows it) */
         try{then(gl);}catch(e){}};
       setTimeout(poll,ext?60:0);
     }catch(e){}
@@ -1695,7 +1699,7 @@ const Warm=(()=>{
   function next(){if(!q.length){going=false;return;}
     if(!document.body.classList.contains('menu')||document.querySelector('.section.active')||(typeof TransFX!=='undefined'&&TransFX.active())){going=false;return;}
     going=true;const f=q.shift();try{f(()=>setTimeout(next,220));}catch(e){setTimeout(next,220);}}
-  return {run,take,add(f){q.push(f);},go(){if(!going)next();}};
+  return {run,take,times,add(f){q.push(f);},go(){if(!going)next();}};
 })();
 function isTouch(){return matchMedia('(hover:none) and (pointer:coarse)').matches;}   /* phones + tablets: say tap, not click */
 /* ================= QUALITY: the frame governor =================
@@ -1705,8 +1709,18 @@ function isTouch(){return matchMedia('(hover:none) and (pointer:coarse)').matche
    resolution by Q.s. Q watches real frame intervals: frames running long step it down (to .45), steady headroom
    steps it back up. Integrated laptop GPUs start a step down. Below .8 the CSS colour fringe on the models goes too
    (body.fxLow): a filter on a full-screen canvas is a second full-screen pass every frame it changes. */
+/* 2026-12-16, his friend's ASUS gaming laptop with a fast OLED ran it worse than a Mac. Two causes Q now handles:
+   - a 144–240Hz screen calls every frame loop 2–4× as often as 60Hz, and every heavy canvas redrew on every call
+     (tests/hz.mjs measured 300–700 redraws a second), on Windows usually on the integrated GPU, since Chrome there
+     ignores the page's ask for the fast one. So the heavy loops ask Q.due(key,now) before drawing: a steady beat of at
+     most 120fps (his Mac's own screen rate), a whole number of screen refreshes apart so the cadence never stutters;
+   - Q used to judge "late" against the screen's own interval, so a 240Hz screen that couldn't hold 240 lost model
+     sharpness for nothing. It now judges against the paced beat, and when frames do run late it drops the beat to
+     60fps BEFORE it touches sharpness; climbing back, sharpness first, then the beat. */
 const Q=(()=>{
   let s=1,ref=1000/60,win=[],cpu=[],sum=0,last=0,changed=0,good=0,t0=0;
+  let vs=1000/60,cap=120,k=1;const lastD=new Map(),HZ=[50,60,75,90,100,120,144,160,165,170,180,200,240,280,300,360];
+  const setK=()=>{k=Math.max(1,Math.round(1000/cap/vs));ref=k*vs;};
   try{const c=document.createElement('canvas').getContext('webgl'),e=c&&c.getExtension('WEBGL_debug_renderer_info');
     const r=e?String(c.getParameter(e.UNMASKED_RENDERER_WEBGL)):'';
     if(/intel|amd radeon\(tm\) graphics|radeon vega|uhd|iris|mali|adreno \(tm\) [1-5]|powervr|swiftshader|llvmpipe|microsoft basic/i.test(r)&&!/apple/i.test(r))s=.7;
@@ -1724,15 +1738,68 @@ const Q=(()=>{
     win.push(Math.min(dt,250));sum+=dt;if(win.length<40&&!(sum>900&&win.length>=6))return;
     const n=win.length,a=win.sort((x,y)=>x-y),p10=a[Math.floor(n*.1)],p50=a[Math.floor(n*.5)],p90=a[Math.floor(n*.9)];
     const c=cpu.sort((x,y)=>x-y),cb=c.length?c[Math.floor(c.length*.5)]:0;win=[];cpu=[];sum=0;
-    ref=Math.max(6.5,Math.min(17.5,Math.min(ref,p10*1.02)));   /* the display's own interval: the fastest frames */
+    const p25=a[Math.floor(n*.25)],hz=HZ.reduce((b,h)=>Math.abs(1000/h-p25)<Math.abs(1000/b-p25)?h:b);
+    vs=Math.min(vs,1000/hz);setK();   /* the screen's own interval, snapped to a real refresh rate (rAF jitter read 134Hz on 120); the beat is k of them */
     if(now-changed<900)return;
+    /* judged on the frames that drew (every k-th): a beat held is on time however fast the screen is */
     const slow=p50>ref*1.35||p90>ref*2.1,cpuBound=cb>p50*.7;
-    if(slow&&!cpuBound){if(s>.45){s=Math.max(.45,+(s*.82).toFixed(3));changed=now;good=0;apply();}}
-    else if(!slow&&p90<ref*1.25){if(++good>=3&&s<1){s=Math.min(1,+(s/.88).toFixed(3));changed=now;good=0;apply();}}   /* climbs back after ~1s of headroom */
+    if(slow){
+      if(cap>60&&vs<14){cap=60;setK();changed=now;good=0;}                       /* cadence first: 120 → 60, same picture */
+      else if(!cpuBound&&s>.45){s=Math.max(.45,+(s*.82).toFixed(3));changed=now;good=0;apply();}}
+    else if(p90<ref*1.25){if(++good>=3){
+      if(s<1){s=Math.min(1,+(s/.88).toFixed(3));changed=now;good=0;apply();}   /* climbs back after ~1s of headroom: sharpness first */
+      else if(cap<120&&good>=6){cap=120;setK();changed=now;good=0;}}}
     else if(!cpuBound)good=0;
   }
   requestAnimationFrame(tick);addEventListener('DOMContentLoaded',apply);
-  return {get s(){return s;},set(v){s=v;apply();},get ref(){return ref;}};
+  return {get s(){return s;},set(v){s=v;apply();},get ref(){return ref;},get hz(){return Math.round(1000/vs);},get fps(){return Math.round(1000/(k*vs));},
+    /* may the heavy loop called `key` draw this frame? Half a refresh of slack, so a beat of k refreshes always lands */
+    due(key,now){const l=lastD.get(key);if(l!=null&&now>=l&&now-l<k*vs-vs*.5)return false;lastD.set(key,now);return true;}};
+})();
+/* ================= NET: what the visitor's connection carries =================
+   2026-12-16, his ask: adapt to the internet connection without lowering the quality for anyone who can take it.
+   Two readings: the browser's own estimate (Chrome/Edge/Android: navigator.connection) and our own files, timed as
+   they arrive (every browser: Resource Timing on the photos and posters we already load). Nothing is downloaded just
+   to measure. Unknown counts as fast: the edit viewer still drops to the light copy the moment the full one stalls. */
+const Net=(()=>{
+  const c=navigator.connection||navigator.webkitConnection,R=[];let meas=0,n=0;
+  /* files arrive side by side (the eye fetches its photos in parallel), so one file's own speed undercounts the line:
+     the reading is all bytes over the time anything was arriving, across the last 24 big files */
+  const take=e=>{if(!e||!e.transferSize||e.transferSize<40000||!/\/work\/|cutout/.test(e.name)||e.responseEnd-e.responseStart<5)return;
+    R.push([e.responseStart,e.responseEnd,e.transferSize]);if(R.length>24)R.shift();n=R.length;
+    const iv=R.slice().sort((x,y)=>x[0]-y[0]);let busy=0,a=-1,b=-1,bytes=0;
+    for(const [s0,e0,z] of iv){bytes+=z;if(s0>b){if(b>a)busy+=b-a;a=s0;b=e0;}else b=Math.max(b,e0);}
+    busy+=b-a;meas=busy>0?bytes*8/busy/1000:0;};
+  try{performance.getEntriesByType('resource').forEach(take);new PerformanceObserver(l=>l.getEntries().forEach(take)).observe({type:'resource',buffered:false});}catch(e){}
+  const save=()=>!!(c&&c.saveData),type=()=>c&&c.effectiveType||'';
+  function mbps(){return n>=3?meas:0;}                                   /* our own reading; 0 = not known yet */
+  return {mbps,
+    /* the full edit (3–4Mbps, peaks 5) needs ~6Mbps to play without stalling; below that, the light copy.
+       Only clear evidence picks the light copy: data saver, a 2G/3G line, or our own files arriving under 6Mbps.
+       Chrome's downlink alone never does (a fresh profile reported 1.7Mbps on a fast line, 2026-12-16) */
+    full(){if(save()||/(^|-)2g|3g/.test(type()))return false;const m=mbps();return !m||m>=6;},
+    fast(){const m=mbps(),d=c&&c.downlink;return !save()&&(m>=20||!m&&d>=10);},
+    get label(){const m=mbps(),d=c&&c.downlink;return (m?m.toFixed(m<10?1:0)+'Mbps measured':'not measured yet')+(d?' · browser says '+d+'Mbps':'')+(type()?' '+type():'')+(save()?' save-data':'');}};
+})();
+/* ================= ?fps: what this machine is doing, for a visitor to photograph =================
+   2026-12-16: his friend's gaming laptop ran it worse than a Mac. Open the site with ?fps and a small panel shows the
+   GPU the browser actually picked (Chrome on Windows often takes the integrated one), the screen's refresh, the beat
+   the heavy drawing holds, the real frame rate, the 3D models' sharpness, the connection, and how long each model
+   took to build on this GPU. Refreshed twice a second off the frame loop, so it never costs a frame. */
+(()=>{
+  if(!/[?&]fps\b/.test(location.search))return;
+  let gpu='?';try{const g=document.createElement('canvas').getContext('webgl',GLA({})),e=g&&g.getExtension('WEBGL_debug_renderer_info');
+    gpu=e?String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)).replace(/^ANGLE \(|\)$|, Unspecified Version|Direct3D11 vs_5_0 ps_5_0, |\(0x[0-9A-F]+\)/g,'').slice(0,64):'no webgl';
+    const l=g&&g.getExtension('WEBGL_lose_context');l&&l.loseContext();}catch(e){}
+  let n=0,t0=performance.now(),real=0;const count=()=>{n++;requestAnimationFrame(count);};requestAnimationFrame(count);
+  const el=document.createElement('pre');el.id='fpsPanel';el.setAttribute('aria-hidden','true');
+  el.style.cssText='position:fixed;right:8px;bottom:8px;z-index:99999;margin:0;padding:6px 9px;background:rgba(5,6,8,.88);color:#e8ff00;'+
+    'font:13px/1.35 ui-monospace,Menlo,Consolas,monospace;border:1px solid #e8ff00;pointer-events:none;white-space:pre;max-width:calc(100vw - 16px);overflow:hidden;';
+  const show=()=>{const now=performance.now();real=Math.round(n*1000/(now-t0));n=0;t0=now;
+    const w=Object.entries(Warm.times).map(([k,v])=>k.replace(/Cv$/,'')+' '+v+'ms').join(' · ')||'—';
+    el.textContent=`GPU    ${gpu}\nscreen ${Q.hz}Hz · ${devicePixelRatio}x · ${innerWidth}×${innerHeight}\nbeat   ${Q.fps}fps · real ${real}fps\n3D     ${Math.round(Q.s*100)}% sharp\nnet    ${Net.label} · edits ${Net.full()?'full':'light'}\nbuild  ${w}`;
+    if(!el.isConnected&&document.body)document.body.appendChild(el);};
+  setInterval(show,500);
 })();
 /* ================= HELPERS ================= */
 const rand=(a,b)=>a+Math.random()*(b-a);
@@ -2123,6 +2190,7 @@ const ChainFX=(()=>{
     const tick=now=>{
       if(!sec.classList.contains('active'))return;     /* stops itself when ABOUT closes */
       if(!t0)t0=now;
+      if(!Q.due('chainScroll',now)){scrollRaf=requestAnimationFrame(tick);return;}
       const off=(now-t0)/1000*pitchOf()*.9;            /* ~0.9 links a second */
       cvs.forEach(cv=>drawPaths(cv,0,off));
       scrollRaf=requestAnimationFrame(tick);
@@ -2181,6 +2249,7 @@ const ChainFX=(()=>{
       if(!sec.classList.contains('active'))return;     /* stops itself when ABOUT closes */
       runRaf=requestAnimationFrame(tick);
       if(!t0)t0=now;
+      if(!Q.due('chainRun',now))return;
       const W=cB.clientWidth,H=cB.clientHeight;if(!W||!H)return;
       const R=Math.min(devicePixelRatio||1,1.5),k0=W+'x'+H;
       if(k0!==key){key=k0;P=runPath(W,H);
@@ -2952,7 +3021,7 @@ void main(){
       [4,.28,0,0, 1.0,1.8,-.9,   .3,.4,.2,    7]];
     const MS=new Float32Array(72),CS3=new Float32Array(24),SS=new Float32Array(32);
     function init(c){
-      cv=c;gl=cv.getContext('webgl',{antialias:false,alpha:false,preserveDrawingBuffer:false});if(!gl)return false;
+      cv=c;gl=cv.getContext('webgl',GLA({antialias:false,alpha:false,preserveDrawingBuffer:false}));if(!gl)return false;
       const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn('SpaceFX',gl.getShaderInfoLog(o));return null;}return o;};
       const v=sh(gl.VERTEX_SHADER,VS),f=sh(gl.FRAGMENT_SHADER,FS);if(!v||!f)return false;
       pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);
@@ -3380,6 +3449,7 @@ void main(){
   function frame(now){
     if(!host||!host.classList.contains('active')){raf=0;return;}
     raf=requestAnimationFrame(frame);
+    if(hold==null&&!Q.due('skill',now))return;
     if(hold!=null)now=t0+hold;
     if(!reduce&&!(cas&&cas.ready)&&now<caseWait){t0=Math.max(t0,now);card.classList.remove('live');return;}   /* the card and its case arrive together */
     if(now<t0){card.classList.remove('live');return;}
@@ -3951,7 +4021,7 @@ void main(){
     scrKey='';dirty=true;                                    /* repaint the screen over the fresh atlas */
   }
   function init(c){
-    cv=c;gl=cv.getContext('webgl',{premultipliedAlpha:true,antialias:false,alpha:true});
+    cv=c;gl=cv.getContext('webgl',GLA({premultipliedAlpha:true,antialias:false,alpha:true}));
     if(!gl){ok=false;cv.style.display='none';return false;}
     const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
       if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;};
@@ -4126,10 +4196,11 @@ void main(){
       tr=k?`translate(${x}px,${y}px) scale(${(1+.06*k).toFixed(3)})`:'';   /* jolt + a scale punch */
     [cv,chB,chF].forEach(c=>{if(c)c.style.transform=tr;});
   }
-  let P=null;                                                 /* last pose drawn */
+  let P=null,parAt=0;                                         /* last pose drawn */
   function pose(now,R){
     const p=reduce?1:Math.min(1,Math.max(0,(now-t0)/950)),e=1-Math.pow(1-p,4);
-    par.x+=(parT.x-par.x)*.08;par.y+=(parT.y-par.y)*.08;
+    const pd=Math.min(100,Math.max(0,now-(parAt||now)));parAt=now;const pk=1-Math.pow(.92,pd/16.667);   /* .08 a 60Hz frame, on real time */
+    par.x+=(parT.x-par.x)*pk;par.y+=(parT.y-par.y)*pk;
     let z=0;
     if(mode==='zoomIn'||mode==='zoomOut'){const t=reduce?1:Math.min(1,(now-zt0)/ZOOM_MS);z=ease(mode==='zoomIn'?t:1-t);
       if(t>=1){if(mode==='zoomIn'){mode='os';showOS();}else mode='idle';}}
@@ -4162,6 +4233,7 @@ void main(){
   function frame(now){
     if(!host||!host.classList.contains('active')){raf=0;return;}   /* stops itself when PROJECTS closes */
     raf=requestAnimationFrame(frame);
+    if(holdMs==null&&!Q.due('monitor',now))return;
     if(holdMs!=null)now=t0+holdMs;
     const was=heavy;heavy=!reduce&&((now-t0)<950||mode==='zoomIn'||mode==='zoomOut');
     cv.classList.toggle('still',!heavy);                     /* the CSS edge fringe only at rest — a filter on a moving full-page canvas is costly */
@@ -4222,7 +4294,7 @@ void main(){
   /* VIDEOS:END */
   const pad2=n=>String(n).padStart(2,'0');
   const photoUrl=(set,i,thumb)=>`work/${set}/${pad2(i+1)}${thumb?'-t':''}.jpg`;   /* an edit's poster + poster thumb share these names */
-  const videoUrl=(set,i)=>`work/${set}/${pad2(i+1)}.mp4`;
+  const videoUrl=(set,i,lite)=>`work/${set}/${pad2(i+1)}${lite?'-lite':''}.mp4`;   /* -lite: 720p for a slow connection (Net) */
   const media=set=>PHOTOS[set]||VIDEOS[set]||[];
   const mmss=t=>Math.floor(t/60)+':'+String(Math.round(t%60)).padStart(2,'0');
   const BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
@@ -4492,7 +4564,13 @@ void main(){
     const vd=shot.querySelector('.vd'),it=L[vi];stopVid();
     shot.classList.toggle('isVid',!!it.vid);v.classList.toggle('vid',!!it.vid);
     if(it.vid){                                  /* an edit: poster at once, then it plays (the tap that opened it allows sound) */
-      vd.poster=photoUrl(set,k,0);vd.src=videoUrl(set,k);vd.setAttribute('aria-label',it.title);
+      const lite=!Net.full();vd.dataset.lite=lite?1:'';vd.poster=photoUrl(set,k,0);vd.src=videoUrl(set,k,lite);vd.setAttribute('aria-label',it.title);
+      /* the full copy stalls once it's playing (twice, or one wait over 1.2s): swap to the light copy at the same moment */
+      let waits=0,waitAt=0;vd.onwaiting=()=>{if(vd.dataset.lite||vd.currentTime<.3)return;waitAt=performance.now();if(++waits>=2)swapLite();};
+      vd.onplaying=()=>{if(waitAt&&performance.now()-waitAt>1200&&!vd.dataset.lite)swapLite();waitAt=0;};
+      const swapLite=()=>{if(vd.dataset.lite)return;const t=vd.currentTime,play=!vd.paused;vd.dataset.lite=1;
+        vd.addEventListener('loadedmetadata',()=>{vd.currentTime=t;},{once:true});vd.src=videoUrl(set,k,true);   /* same moment in the edit */
+        if(play){const p=vd.play();if(p&&p.catch)p.catch(()=>{});}else vd.load();};                             /* preload is none: play() or load() starts it */
       const pl=vd.play();if(pl&&pl.catch)pl.catch(()=>{});
       lo.removeAttribute('src');hi.removeAttribute('src');
       shot.classList.remove('in-l','in-r');if(dir){void shot.offsetWidth;shot.classList.add(dir>0?'in-r':'in-l');}
@@ -4501,7 +4579,8 @@ void main(){
       setHow();return;
     }
     lo.src=photoUrl(set,k,1);hi.classList.remove('ok');hi.alt=setName()+' — photo '+(vi+1)+' of '+L.length;
-    const ahead=()=>[1,-1].forEach(d=>{const n=L[(vi+d+L.length)%L.length];if(!n.vid)new Image().src=photoUrl(n.set,n.k,0);});
+    const ahead=()=>{const fast=Net.fast();(fast?[1,-1,2,-2]:[1,-1]).forEach(d=>{const n=L[(vi+d+L.length)%L.length];if(!n.vid)new Image().src=photoUrl(n.set,n.k,0);});
+      if(fast){const z=shot.querySelector('.zm');if(!z.getAttribute('src'))new Image().src=photoUrl(set,k,0).replace('.jpg','-z.jpg');}};   /* fast line: zoom is instant too */
     hi.fetchPriority='high';hi.onload=()=>{hi.classList.add('ok');ahead();};hi.src=photoUrl(set,k,0);if(hi.complete&&hi.naturalWidth){hi.classList.add('ok');ahead();}
     shot.classList.remove('in-l','in-r');if(dir){void shot.offsetWidth;shot.classList.add(dir>0?'in-r':'in-l');}
     v.querySelector('.osViewBar b').textContent=setName().toUpperCase();
@@ -4538,7 +4617,7 @@ void main(){
   }
   /* an edit never keeps playing behind the grid: stop it and drop the stream */
   function stopVid(){const vd=os&&os.querySelector('.osShot .vd');if(!vd||!vd.getAttribute('src'))return;
-    vd.pause();vd.removeAttribute('src');vd.load();}
+    vd.onwaiting=vd.onplaying=null;vd.pause();vd.removeAttribute('src');vd.load();}
   function closeView(){
     if(view!=='viewer')return;stopVid();
     os.querySelector('.osView').hidden=true;os.classList.remove('viewing');view='grid';
@@ -4986,7 +5065,7 @@ const DepthFX=(()=>{
     /* the menu chain: only while the menu owns the screen */
     ChainFX.menu(now,b,wedgeGeo(),document.body.classList.contains('menu'));
   }
-  function loop(now){if(!live)return;draw(now);raf=requestAnimationFrame(loop);}
+  function loop(now){if(!live)return;if(Q.due('depth',now))draw(now);raf=requestAnimationFrame(loop);}
   let bgLayer=null;
 
   return {
@@ -6156,7 +6235,7 @@ const IntroFX=(()=>{
     const f=Math.floor(ft);
     /* the chained opening + build draw every vsync (smooth curves at 24fps
        read as lag); from the slam on, only on a new 24fps frame */
-    if(ft<SMOOTH||f!==last){
+    if((ft<SMOOTH&&Q.due('intro',performance.now()))||(ft>=SMOOTH&&f!==last)){
       last=f;
       /* a throw inside one frame must never freeze the intro on screen —
          skip the frame, keep the clock running, still land on the menu */
@@ -6576,7 +6655,7 @@ const TransFX=(()=>{
     }
     g.restore();
   }
-  function frame(now){if(!live)return;draw(now-t0);raf=requestAnimationFrame(frame);}
+  function frame(now){if(!live)return;if(Q.due('trans',now))draw(now-t0);raf=requestAnimationFrame(frame);}
   /* One transition at a time. Before: a second one started mid-retract was
      killed by the first one's cleanup timer, and the canvas vanished. Now a
      request during a transition is refused (callers re-check), the timers
@@ -6824,7 +6903,7 @@ void main(){
     RQ={yaw:REST.yaw,roll:best,pitch:REST.pitch};
   }
   function init(c){
-    cv=c;gl=cv.getContext('webgl',{premultipliedAlpha:true,antialias:false,alpha:true});
+    cv=c;gl=cv.getContext('webgl',GLA({premultipliedAlpha:true,antialias:false,alpha:true}));
     if(!gl){ok=false;return false;}
     const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
       if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;};
@@ -6872,6 +6951,7 @@ void main(){
     cancelAnimationFrame(raf);
     const tick=()=>{
       const ms=holdMs!=null?holdMs:performance.now()-t0,done=ms>=IN||reduce;
+      if(!done&&holdMs==null&&!Q.due('cam',performance.now())){raf=requestAnimationFrame(tick);return;}
       const was=heavy;heavy=!done;frame(ms);
       if(!done&&host&&host.classList.contains('active'))raf=requestAnimationFrame(tick);
       else if(was){heavy=false;frame(Math.max(ms,IN));}
@@ -6987,6 +7067,7 @@ const AboutFX=(()=>{
       const ms=now-t0;
       if(ms<R0){araf=requestAnimationFrame(tick);return;}
       if(ms>=O1){anim=null;apply(1,0,0);fan(1,1,0);sec.classList.add('lit');return;}
+      if(!Q.due('aboutFan',now)){araf=requestAnimationFrame(tick);return;}
       anim=at(ms);apply(anim.open,0,0);fan(anim.o,anim.len,anim.a);araf=requestAnimationFrame(tick);
     };
     araf=requestAnimationFrame(tick);
@@ -7600,7 +7681,7 @@ void main(){
   function retex(t,src){gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);}
   function pushLCD(kind){lcd(kind);if(lost)return;retex(scr,sc);if(zState==='open'&&P)lcdDirty=true;else P=null;}   /* zoomed in and still: only the screen redraws */
   function init(c){
-    cv=c;gl=cv.getContext('webgl',PH_ATTR);
+    cv=c;gl=cv.getContext('webgl',GLA(PH_ATTR));
     if(!gl){ok=false;cv.style.display='none';return false;}
     if(!cv.dataset.lossWired){cv.dataset.lossWired=1;
       /* 2026-11-23 (a visitor's clip: CONTACT went white on an Android phone): a phone that runs out of GPU drops the

@@ -329,6 +329,18 @@ Everything comes from his logo animation. Do not soften or "clean up" this look.
     - Never decode or sample a whole photo library up front: the eye loads 48 random thumbs, swatches on lock.
     - A 2D canvas uploaded into WebGL every few frames is `willReadFrequently` (CPU-backed), or the upload is a GPU
       readback.
+    - **Gaming-laptop pass, 2026-12-16** (his note: his friend's ASUS + OLED ran it worse than his Mac; his rule: "dont
+      compromise on the quality … make adaptive to the hardware and the internet connection"; write-up
+      `docs/process/perf/2026-12-16-gaming-laptop.md`):
+      - Chrome on Windows puts pages on the integrated GPU and ignores `powerPreference`; a 144–240Hz screen runs every
+        rAF loop 2–4× as often. So **every heavy loop asks `Q.due(key,now)` before drawing**: one beat, at most 120fps,
+        a whole number of refreshes apart; motion stays on real time (never a fixed step per frame). `node tests/hz.mjs`
+        must show no heavy canvas far over ~120/s.
+      - **Cadence before sharpness**: late frames drop the beat 120→60 first, `Q.s` only after; back up in reverse.
+        "Late" is judged against the beat, never the screen's own interval.
+      - Edits: `NN-lite.mp4` (720p, `videos.mjs --lite`) plays only on clear evidence of a slow line (data saver, 2G/3G,
+        our own files under 6Mbps) or when the full one stalls (swap in place). Chrome's `downlink` alone never decides.
+      - `?fps` shows the GPU actually used, screen Hz, beat, real fps, sharpness, connection and model build times.
     - **Lag pass, 2026-11-14** (his note: "the hosted website has alot off lag during transitions", worst on CONTACT):
       - Never change a full-screen GL canvas's size on a pulse. The phone's render scale followed each ring and buzz, so
         the canvas was re-allocated four times a ring (`size` was CONTACT's top cost). One size holds per stage.
