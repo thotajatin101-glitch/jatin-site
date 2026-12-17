@@ -11,7 +11,7 @@ Newest on top. Each entry: date · did · in flight · next · watch out.
   scroll/run, TransFX. MonitorFX cursor follow on real time. `GLA()` asks for the fast GPU. `Warm.times` records model
   build ms. `Net`: own-file throughput; edits get `NN-lite.mp4` (720p, `videos.mjs --lite`), chosen only on clear
   evidence or swapped in on a stall; photos prefetch ±2 + close-up on fast lines. `?fps` panel. New `tests/hz.mjs`.
-- **In flight:** nothing. Not deployed.
+- **In flight:** nothing. **Deployed 2026-12-17** on his word. Before it, live = Pages run 45207842713 (2026-11-23, CONTACT GPU jobs). Rollback: revert the four site commits (fdc2954 16c2ac2 a4b6369 91aa99c) and push, or re-run run 45207842713 in Actions. Checked: check.mjs, load.mjs (4G + slow 4G), browser walk 13/13.
 - **Next:** his friend opens `?fps` on the ASUS (plugged in) and sends a photo. If "build" shows seconds, move the
   four model shaders to WebGL2 with uniform loop counts (can't be verified from a Mac).
 - **Watch out:** a new heavy loop must ask `Q.due` before drawing and keep its motion on real time. Never let
